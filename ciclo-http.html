@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Desarrollo web del lado del servidor: ciclo de vida HTTP, comparativa de lenguajes y seguridad">
+    <title>Desarrollo Web del Servidor | Ciclo de Vida HTTP</title>
+
+    <!-- Archivos Bootstrap Locales -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/mdb.min.css">
+
+</head>
+
+<body id="arriba" class="grey lighten-4">
+
+<header>
+    <!-- Banner principal. Computadora (lg y xl): panoramico. Celular y tableta vertical: version mas alta. El titulo va encima en ambos -->
+    <div class="view d-none d-lg-block">
+        <img src="imagenes/Banner-Servidor.svg" class="img-fluid w-100" width="1920" height="360" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask flex-center flex-column text-center pt-4">
+            <h1 class="font-weight-bold white-text d-none d-xl-block">Desarrollo Web del Lado del Servidor</h1>
+            <p class="h3 font-weight-bold white-text d-xl-none mb-0">Desarrollo Web del Lado del Servidor</p>
+        </div>
+    </div>
+    <div class="view d-lg-none">
+        <img src="imagenes/Banner-Movil.svg" class="img-fluid w-100" width="800" height="480" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask rgba-black-light flex-center flex-column text-center px-3">
+            <p class="h3 font-weight-bold white-text mb-1 d-md-none">Desarrollo Web del Lado del Servidor</p>
+            <p class="h1 font-weight-bold white-text mb-2 d-none d-md-block">Desarrollo Web del Lado del Servidor</p>
+            <p class="cyan-text text-lighten-3 mb-0">Ciclo HTTP · Lenguajes · Seguridad</p>
+        </div>
+    </div>
+
+    <!-- Barra de navegacion principal: listas anidadas con el indice (los subtemas se ocultan con la clase d-none de Bootstrap) -->
+    <nav class="navbar navbar-expand navbar-dark teal darken-2 py-2 z-depth-1" aria-label="Navegación principal">
+        <div class="container-fluid px-lg-5">
+            <!-- Computadora (xl): pestañas en una fila -->
+            <a class="navbar-brand font-weight-bold mr-4 d-none d-xl-inline-block" href="index.html"><i class="fas fa-server"></i> Backend Web</a>
+            <ul class="navbar-nav flex-wrap ml-auto d-none d-xl-flex">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="ciclo-http.html" aria-current="page">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+            </ul>
+            <!-- Celular, tableta y laptop pequeña: boton hamburguesa hecho con details/summary (sin JavaScript) -->
+            <details class="d-xl-none w-100">
+                <summary class="d-flex justify-content-between align-items-center">
+                    <span class="navbar-brand font-weight-bold mb-0"><i class="fas fa-server"></i> Backend Web</span>
+                    <span class="white-text px-2" title="Abrir menú"><i class="fas fa-bars fa-lg"></i></span>
+                </summary>
+                <ul class="navbar-nav flex-column pt-2">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="ciclo-http.html" aria-current="page">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+</header>
+
+<!-- Migas de pan -->
+<nav aria-label="breadcrumb" class="container mt-3">
+    <ol class="breadcrumb bg-white border rounded px-3 py-2 mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">1. Ciclo de Vida HTTP</li>
+    </ol>
+</nav>
+
+<main>
+<section class="container my-5" id="modelo">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">1.1 Modelo cliente-servidor y etapas de una petición</h2>
+    
+    <div class="alert alert-light border mb-5"><p>HTTP (Protocolo de Transferencia de Hipertexto) es un protocolo de la capa de aplicación que sigue el modelo
+    <em>petición–respuesta</em>: un cliente (normalmente el navegador) solicita un recurso y un servidor lo entrega. Su semántica actual
+    está definida en el RFC 9110 (2022). A continuación se describe, paso a paso, el ciclo de vida completo de una petición.</p></div>
+    
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5">
+            <img src="imagenes/paso1-dns.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Resolución DNS">
+        </div>
+        <div class="col-lg-7">
+            <h3 class="h4 font-weight-bold text-primary">Paso 1 · Resolución DNS</h3>
+            <p>El usuario escribe una URL. El navegador revisa su caché y, si no conoce la dirección, consulta a un servidor DNS que traduce el nombre de dominio (<code>www.sitio.mx</code>) a una dirección IP. Sin este paso el cliente no sabría a qué máquina conectarse.</p>
+        </div>
+    </article>
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5 order-lg-2">
+            <img src="imagenes/paso2-tcp-tls.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Saludo TCP y TLS">
+        </div>
+        <div class="col-lg-7 order-lg-1">
+            <h3 class="h4 font-weight-bold text-primary">Paso 2 · Conexión TCP y saludo TLS</h3>
+            <p>Con la IP, el cliente abre una conexión TCP mediante el saludo de tres vías (SYN, SYN-ACK, ACK) al puerto 80 o 443. Si la URL usa HTTPS, se realiza además el <em>handshake</em> TLS: se verifica el certificado del servidor y se acuerdan las llaves de cifrado de la sesión.</p>
+        </div>
+    </article>
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5">
+            <img src="imagenes/paso3-request.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Mensaje de petición">
+        </div>
+        <div class="col-lg-7">
+            <h3 class="h4 font-weight-bold text-primary">Paso 3 · Envío de la petición (Request)</h3>
+            <p>El navegador envía un mensaje con tres partes: la <strong>línea de inicio</strong> (método, ruta y versión, p. ej. <code>GET /productos HTTP/1.1</code>), las <strong>cabeceras</strong> (Host, User-Agent, Accept, Cookie…) y, opcionalmente, un <strong>cuerpo</strong> con datos, como en un formulario enviado con POST.</p>
+        </div>
+    </article>
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5 order-lg-2">
+            <img src="imagenes/paso4-procesamiento.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Procesamiento en el servidor">
+        </div>
+        <div class="col-lg-7 order-lg-1">
+            <h3 class="h4 font-weight-bold text-primary">Paso 4 · Procesamiento en el servidor</h3>
+            <p>El servidor web (Apache, Nginx, IIS) recibe la petición, sirve archivos estáticos o la entrega al lenguaje de backend. Allí el <em>router</em> elige el controlador, el <em>middleware</em> verifica sesión y permisos, se consulta la base de datos y se genera el HTML o JSON de respuesta.</p>
+        </div>
+    </article>
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5">
+            <img src="imagenes/paso5-response.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Mensaje de respuesta">
+        </div>
+        <div class="col-lg-7">
+            <h3 class="h4 font-weight-bold text-primary">Paso 5 · Envío de la respuesta (Response)</h3>
+            <p>El servidor devuelve una <strong>línea de estado</strong> (<code>HTTP/1.1 200 OK</code>), cabeceras (Content-Type, Content-Length, Set-Cookie, Cache-Control) y el cuerpo con el recurso solicitado. El código de estado indica al cliente si todo salió bien o qué falló.</p>
+        </div>
+    </article>
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5 order-lg-2">
+            <img src="imagenes/paso6-render.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Renderizado">
+        </div>
+        <div class="col-lg-7 order-lg-1">
+            <h3 class="h4 font-weight-bold text-primary">Paso 6 · Renderizado y cierre de la conexión</h3>
+            <p>El navegador analiza el HTML para construir el DOM, descarga CSS, imágenes y scripts (lo que genera nuevas peticiones) y pinta la página. Por ser HTTP un protocolo <strong>sin estado</strong>, cada petición es independiente; la conexión se reutiliza con <code>keep-alive</code> o se cierra.</p>
+        </div>
+    </article>
+</section>
+
+<section class="container my-5" id="metodos">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">1.2 Métodos y códigos de estado</h2>
+    <div class="table-responsive mb-5">
+    <table class="table table-bordered table-striped table-hover bg-white mb-0">
+        <caption class="font-weight-bold">Tabla 1. Métodos HTTP más utilizados</caption>
+        <thead class="table-primary">
+            <tr><th scope="col">Método</th><th scope="col">Propósito</th><th scope="col">Seguro</th><th scope="col">Idempotente</th><th scope="col">Lleva cuerpo</th><th scope="col">Ejemplo</th></tr>
+        </thead>
+        <tbody><tr><th scope='row'><code>GET</code></th><td>Obtener un recurso</td><td>Sí</td><td>Sí</td><td>No</td><td>Consultar un producto</td></tr><tr><th scope='row'><code>POST</code></th><td>Enviar datos para crear o procesar</td><td>No</td><td>No</td><td>Sí</td><td>Registrar un usuario</td></tr><tr><th scope='row'><code>PUT</code></th><td>Reemplazar un recurso completo</td><td>No</td><td>Sí</td><td>Sí</td><td>Actualizar un perfil completo</td></tr><tr><th scope='row'><code>PATCH</code></th><td>Modificar parcialmente un recurso</td><td>No</td><td>No</td><td>Sí</td><td>Cambiar solo el correo</td></tr><tr><th scope='row'><code>DELETE</code></th><td>Eliminar un recurso</td><td>No</td><td>Sí</td><td>Opcional</td><td>Borrar un comentario</td></tr><tr><th scope='row'><code>HEAD</code></th><td>Igual que GET pero sin cuerpo</td><td>Sí</td><td>Sí</td><td>No</td><td>Verificar si un archivo existe</td></tr><tr><th scope='row'><code>OPTIONS</code></th><td>Consultar métodos permitidos</td><td>Sí</td><td>Sí</td><td>No</td><td>Verificación previa CORS</td></tr></tbody>
+        <tfoot><tr><td colspan="6"><strong>Seguro:</strong> no modifica datos en el servidor. <strong>Idempotente:</strong> repetirlo varias veces produce el mismo resultado que hacerlo una vez (RFC 9110).</td></tr></tfoot>
+    </table>
+    </div>
+</section>
+
+<section class="container my-5" id="codigos">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Códigos de estado y preguntas frecuentes</h2>
+    <div>
+        <details class="card mb-2 z-depth-1" open>
+            <summary class="card-header font-weight-bold">1xx Informativos</summary>
+            <div class="card-body"><p><code>100 Continue</code>: el servidor recibió las cabeceras y el cliente puede enviar el cuerpo. <code>101 Switching Protocols</code>: cambio de protocolo, por ejemplo a WebSocket.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">2xx Éxito</summary>
+            <div class="card-body"><p><code>200 OK</code>: petición atendida. <code>201 Created</code>: se creó un recurso (típico tras un POST). <code>204 No Content</code>: éxito sin cuerpo de respuesta.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">3xx Redirección</summary>
+            <div class="card-body"><p><code>301 Moved Permanently</code> y <code>308</code>: el recurso cambió de URL para siempre. <code>302 Found</code> y <code>307</code>: redirección temporal. <code>304 Not Modified</code>: el cliente puede usar su copia en caché.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">4xx Errores del cliente</summary>
+            <div class="card-body"><p><code>400 Bad Request</code>: petición mal formada. <code>401 Unauthorized</code>: falta autenticarse. <code>403 Forbidden</code>: autenticado pero sin permiso. <code>404 Not Found</code>: el recurso no existe. <code>429 Too Many Requests</code>: se superó el límite de peticiones.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">5xx Errores del servidor</summary>
+            <div class="card-body"><p><code>500 Internal Server Error</code>: fallo no controlado en el código. <code>502 Bad Gateway</code>: un proxy recibió una respuesta inválida. <code>503 Service Unavailable</code>: servidor saturado o en mantenimiento. <code>504 Gateway Timeout</code>: el servidor de origen tardó demasiado.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">Pregunta frecuente: ¿por qué se dice que HTTP no tiene estado?</summary>
+            <div class="card-body"><p>Porque el servidor no recuerda peticiones anteriores: cada mensaje debe traer toda la información necesaria. Para «recordar» a un usuario se usan cookies, sesiones en el servidor o tokens (como JWT) que viajan en cada petición.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">Pregunta frecuente: ¿cuál es la diferencia entre GET y POST?</summary>
+            <div class="card-body"><p>GET envía los datos en la URL, puede guardarse en caché y en el historial, y no debe modificar información. POST envía los datos en el cuerpo del mensaje y se usa para crear o procesar información. Ninguno de los dos cifra los datos: eso solo lo hace HTTPS.</p></div>
+        </details>
+    </div>
+</section>
+
+<section class="container my-5" id="versiones">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">1.3 Versiones del protocolo</h2>
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover bg-white mb-0">
+        <caption class="font-weight-bold">Tabla 2. Comparativa HTTP/1.1, HTTP/2 y HTTP/3</caption>
+        <thead class="table-primary"><tr><th scope="col">Característica</th><th scope="col">HTTP/1.1 (1997)</th><th scope="col">HTTP/2 (2015)</th><th scope="col">HTTP/3 (2022)</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Transporte</th><td>TCP</td><td>TCP</td><td>QUIC sobre UDP</td></tr>
+            <tr><th scope="row">Formato</th><td>Texto plano</td><td>Binario (tramas)</td><td>Binario (tramas)</td></tr>
+            <tr><th scope="row">Peticiones simultáneas</th><td>Una por conexión (se abren varias conexiones)</td><td>Multiplexadas en una sola conexión</td><td>Multiplexadas, flujos independientes</td></tr>
+            <tr><th scope="row">Cabeceras</th><td>Sin compresión</td><td>Compresión HPACK</td><td>Compresión QPACK</td></tr>
+            <tr><th scope="row">Bloqueo de cabeza de línea</th><td>Sí (nivel HTTP y TCP)</td><td>Solo a nivel TCP</td><td>Eliminado</td></tr>
+            <tr><th scope="row">Cifrado</th><td>Opcional (HTTPS)</td><td>En la práctica obligatorio en navegadores</td><td>Obligatorio (TLS 1.3 integrado)</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p class="mt-4"><button type="button" class="btn btn-primary" popovertarget="m-http-ficha">Ver ficha técnica: anatomía de un mensaje HTTP</button></p>
+</section>
+
+<!-- Galeria de imagenes -->
+<section class="container my-5" id="galeria">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold"><i class="fas fa-images text-success"></i> Galería de diagramas del ciclo HTTP</h2>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-ciclo-http.svg" class="embed-responsive-item" width="800" height="400" alt="Línea de vida de una petición">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Línea de vida de una petición</p>
+                    <a href="imagenes/diagrama-ciclo-http.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-codigos-estado.svg" class="embed-responsive-item" width="800" height="400" alt="Familias de códigos de estado">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Familias de códigos de estado</p>
+                    <a href="imagenes/diagrama-codigos-estado.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-versiones-http.svg" class="embed-responsive-item" width="800" height="400" alt="Evolución de las versiones de HTTP">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Evolución de las versiones de HTTP</p>
+                    <a href="imagenes/diagrama-versiones-http.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-http-ficha" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-http-ficha-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-http-ficha-t">Ficha técnica: anatomía de un mensaje HTTP</h3>
+            <button type="button" class="close white-text" popovertarget="m-http-ficha" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            
+            <p><strong>Petición:</strong></p>
+<pre class="bg-dark text-light p-3 rounded small">POST /api/login HTTP/1.1
+Host: www.sitio.mx
+Content-Type: application/json
+Content-Length: 41
+
+{"usuario":"ana","password":"********"}</pre>
+            <p><strong>Respuesta:</strong></p>
+<pre class="bg-dark text-light p-3 rounded small">HTTP/1.1 200 OK
+Content-Type: application/json
+Set-Cookie: sesion=ab12cd; HttpOnly; Secure; SameSite=Strict
+
+{"mensaje":"Bienvenida, Ana"}</pre>
+            <dl>
+                <dt>Herramientas para observarlo</dt><dd>Pestaña «Red» de las herramientas de desarrollador del navegador, <code>curl -v</code>, Postman.</dd>
+                <dt>Servidores web comerciales y libres</dt><dd>Nginx, Apache HTTP Server, Microsoft IIS, LiteSpeed; CDN como Cloudflare o Akamai.</dd>
+            </dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-http-ficha" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Pie de pagina -->
+<footer class="page-footer font-small unique-color-dark mt-5 pt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Datos de autoría</h2>
+                <dl class="row mb-0 small">
+                    <dt class="col-5">Estudiante</dt><dd class="col-7">Sanchez Rangel Diego</dd>
+                    <dt class="col-5">Asignatura</dt><dd class="col-7">Programación Web</dd>
+                    <dt class="col-5">Fecha de publicación</dt><dd class="col-7"><time datetime="2026-12-08">8 de diciembre de 2026</time></dd>
+                </dl>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Enlaces rápidos</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li><a class="text-white" href="index.html">Volver al inicio</a></li>
+                    <li><a class="text-white" href="ciclo-http.html">1. Ciclo de Vida HTTP</a></li>
+                    <li><a class="text-white" href="lenguajes.html">2. Lenguajes del Servidor</a></li>
+                    <li><a class="text-white" href="seguridad.html">3. Seguridad en el Servidor</a></li>
+                    <li><a class="text-white" href="caso-estudio.html">4. Caso de Estudio y Referencias</a></li>
+                    <li><a class="text-white" href="galeria.html">Galería de imágenes</a></li>
+                    <li><a class="text-white" href="#arriba">↑ Subir al inicio de esta página</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    <div class="footer-copyright text-center py-3">© 2026 Desarrollo Web del Lado del Servidor - Sanchez Rangel Diego</div>
+</footer>
+
+</body>
+</html>

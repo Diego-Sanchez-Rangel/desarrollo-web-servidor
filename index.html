@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Desarrollo web del lado del servidor: ciclo de vida HTTP, comparativa de lenguajes y seguridad">
+    <title>Desarrollo Web del Servidor | Inicio</title>
+
+    <!-- Archivos Bootstrap Locales -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/mdb.min.css">
+
+</head>
+
+<body id="arriba" class="grey lighten-4">
+
+<header>
+    <!-- Banner principal. Computadora (lg y xl): panoramico. Celular y tableta vertical: version mas alta. El titulo va encima en ambos -->
+    <div class="view d-none d-lg-block">
+        <img src="imagenes/Banner-Servidor.svg" class="img-fluid w-100" width="1920" height="360" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask flex-center flex-column text-center pt-4">
+            <h1 class="font-weight-bold white-text d-none d-xl-block">Desarrollo Web del Lado del Servidor</h1>
+            <p class="h3 font-weight-bold white-text d-xl-none mb-0">Desarrollo Web del Lado del Servidor</p>
+        </div>
+    </div>
+    <div class="view d-lg-none">
+        <img src="imagenes/Banner-Movil.svg" class="img-fluid w-100" width="800" height="480" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask rgba-black-light flex-center flex-column text-center px-3">
+            <p class="h3 font-weight-bold white-text mb-1 d-md-none">Desarrollo Web del Lado del Servidor</p>
+            <p class="h1 font-weight-bold white-text mb-2 d-none d-md-block">Desarrollo Web del Lado del Servidor</p>
+            <p class="cyan-text text-lighten-3 mb-0">Ciclo HTTP · Lenguajes · Seguridad</p>
+        </div>
+    </div>
+
+    <!-- Barra de navegacion principal: listas anidadas con el indice (los subtemas se ocultan con la clase d-none de Bootstrap) -->
+    <nav class="navbar navbar-expand navbar-dark teal darken-2 py-2 z-depth-1" aria-label="Navegación principal">
+        <div class="container-fluid px-lg-5">
+            <!-- Computadora (xl): pestañas en una fila -->
+            <a class="navbar-brand font-weight-bold mr-4 d-none d-xl-inline-block" href="index.html"><i class="fas fa-server"></i> Backend Web</a>
+            <ul class="navbar-nav flex-wrap ml-auto d-none d-xl-flex">
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="index.html" aria-current="page">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+            </ul>
+            <!-- Celular, tableta y laptop pequeña: boton hamburguesa hecho con details/summary (sin JavaScript) -->
+            <details class="d-xl-none w-100">
+                <summary class="d-flex justify-content-between align-items-center">
+                    <span class="navbar-brand font-weight-bold mb-0"><i class="fas fa-server"></i> Backend Web</span>
+                    <span class="white-text px-2" title="Abrir menú"><i class="fas fa-bars fa-lg"></i></span>
+                </summary>
+                <ul class="navbar-nav flex-column pt-2">
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="index.html" aria-current="page">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+</header>
+
+<main>
+<!-- Resumen ejecutivo -->
+<section class="container my-4" id="resumen">
+  <div class="card z-depth-1">
+    <div class="row no-gutters align-items-center">
+      <div class="col-md-4 p-3">
+        <img src="imagenes/intro-cliente-servidor.svg" class="img-fluid rounded" width="450" height="360" alt="Esquema cliente servidor">
+      </div>
+      <div class="col-md-8 p-4">
+      <h2 class="font-weight-bold">Resumen ejecutivo</h2>
+      <p class="lead mb-0">Cada vez que abrimos una página, el navegador y un servidor intercambian mensajes siguiendo el protocolo HTTP.
+      Este portal explica ese recorrido completo (el ciclo de vida de una petición), compara los principales lenguajes con los que
+      se programa el lado del servidor —PHP, Python, Node.js, Go, Java y C#— y describe los mecanismos de seguridad que protegen
+      a una aplicación web: cifrado TLS, autenticación, validación de entradas, cabeceras de seguridad y defensa en profundidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Carrusel nativo: navegacion por anclas internas -->
+<section class="container my-5" id="pilares">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Los 5 pilares del desarrollo web del lado del servidor</h2>
+    <!-- Carrusel: SVG en linea con animacion SMIL. Avanza solo cada 5 s y las flechas cambian de diapositiva (sin JavaScript ni CSS) -->
+    <div class="card z-depth-1 overflow-hidden">
+        <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500' class='d-block w-100 h-auto' role='img' aria-label='Carrusel automático de los 5 pilares del desarrollo web del lado del servidor'>
+<defs><marker id='car-a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#00796b'/></marker></defs>
+<rect width='1200' height='500' fill='#f4f6f8'/>
+<g opacity='0.25' stroke='#cfd8dc'><line x1='0' y1='0' x2='0' y2='500'/><line x1='40' y1='0' x2='40' y2='500'/><line x1='80' y1='0' x2='80' y2='500'/><line x1='120' y1='0' x2='120' y2='500'/><line x1='160' y1='0' x2='160' y2='500'/><line x1='200' y1='0' x2='200' y2='500'/><line x1='240' y1='0' x2='240' y2='500'/><line x1='280' y1='0' x2='280' y2='500'/><line x1='320' y1='0' x2='320' y2='500'/><line x1='360' y1='0' x2='360' y2='500'/><line x1='400' y1='0' x2='400' y2='500'/><line x1='440' y1='0' x2='440' y2='500'/><line x1='480' y1='0' x2='480' y2='500'/><line x1='520' y1='0' x2='520' y2='500'/><line x1='560' y1='0' x2='560' y2='500'/><line x1='600' y1='0' x2='600' y2='500'/><line x1='640' y1='0' x2='640' y2='500'/><line x1='680' y1='0' x2='680' y2='500'/><line x1='720' y1='0' x2='720' y2='500'/><line x1='760' y1='0' x2='760' y2='500'/><line x1='800' y1='0' x2='800' y2='500'/><line x1='840' y1='0' x2='840' y2='500'/><line x1='880' y1='0' x2='880' y2='500'/><line x1='920' y1='0' x2='920' y2='500'/><line x1='960' y1='0' x2='960' y2='500'/><line x1='1000' y1='0' x2='1000' y2='500'/><line x1='1040' y1='0' x2='1040' y2='500'/><line x1='1080' y1='0' x2='1080' y2='500'/><line x1='1120' y1='0' x2='1120' y2='500'/><line x1='1160' y1='0' x2='1160' y2='500'/><line x1='0' y1='0' x2='1200' y2='0'/><line x1='0' y1='40' x2='1200' y2='40'/><line x1='0' y1='80' x2='1200' y2='80'/><line x1='0' y1='120' x2='1200' y2='120'/><line x1='0' y1='160' x2='1200' y2='160'/><line x1='0' y1='200' x2='1200' y2='200'/><line x1='0' y1='240' x2='1200' y2='240'/><line x1='0' y1='280' x2='1200' y2='280'/><line x1='0' y1='320' x2='1200' y2='320'/><line x1='0' y1='360' x2='1200' y2='360'/><line x1='0' y1='400' x2='1200' y2='400'/><line x1='0' y1='440' x2='1200' y2='440'/><line x1='0' y1='480' x2='1200' y2='480'/></g><g opacity='1' visibility='visible'><animate attributeName='opacity' values='1;1;0;0;1' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='visible;visible;hidden;visible;visible' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><text x='600' y='90' font-family='Roboto, Arial, sans-serif' font-size='44' fill='#263238' font-weight='bold' text-anchor='middle'>1. El Cliente (Navegador)</text><rect x='450' y='150' width='306.0' height='216.0' rx='10' fill='#eceff1' stroke='#00796b' stroke-width='3'/><rect x='450' y='150' width='306.0' height='39.6' rx='10' fill='#90a4ae'/><circle cx='475.2' cy='169.8' r='9.0' fill='#e53935'/><circle cx='504.0' cy='169.8' r='9.0' fill='#fbc02d'/><circle cx='532.8' cy='169.8' r='9.0' fill='#43a047'/><rect x='477.0' y='214.8' width='252.0' height='21.6' fill='#1e88e5'/><rect x='477.0' y='254.4' width='198.0' height='14.4' fill='#b0bec5'/><rect x='477.0' y='283.20000000000005' width='225.0' height='14.4' fill='#b0bec5'/><rect x='477.0' y='312.0' width='162.0' height='14.4' fill='#b0bec5'/><text x='600' y='440' font-family='Roboto, Arial, sans-serif' font-size='24' fill='#00796b' font-weight='normal' text-anchor='middle'>Construye la petición, interpreta HTML, CSS y JavaScript</text><rect id='carP0' x='0' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Anterior</title></rect><rect id='carN0' x='800' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Siguiente</title></rect></g><g opacity='0' visibility='hidden'><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='opacity' values='1;1;0;0;1' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='visible;visible;hidden;visible;visible' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><text x='600' y='90' font-family='Roboto, Arial, sans-serif' font-size='44' fill='#263238' font-weight='bold' text-anchor='middle'>2. El Protocolo HTTP</text><rect x='140' y='170' width='260' height='110' rx='14' fill='#f57c00' stroke='#00796b' stroke-width='3'/><text x='270.0' y='221.0' font-family='Roboto, Arial, sans-serif' font-size='24' fill='#fff' font-weight='bold' text-anchor='middle'>GET /index.html</text><text x='270.0' y='249.0' font-family='Roboto, Arial, sans-serif' font-size='15.600000000000001' fill='#e0f2f1' font-weight='normal' text-anchor='middle'>HTTP/1.1</text><rect x='800' y='170' width='260' height='110' rx='14' fill='#43a047' stroke='#00796b' stroke-width='3'/><text x='930.0' y='221.0' font-family='Roboto, Arial, sans-serif' font-size='30' fill='#fff' font-weight='bold' text-anchor='middle'>200 OK</text><text x='930.0' y='255.0' font-family='Roboto, Arial, sans-serif' font-size='19.5' fill='#e0f2f1' font-weight='normal' text-anchor='middle'>text/html</text><line x1='400' y1='205' x2='795' y2='205' stroke='#00796b' stroke-width='4' marker-end='url(#car-a)'/><text x='597.5' y='193.0' font-family='Roboto, Arial, sans-serif' font-size='16' fill='#37474f' font-weight='normal' text-anchor='middle'>Request</text><line x1='800' y1='250' x2='405' y2='250' stroke='#00796b' stroke-width='4' marker-end='url(#car-a)'/><text x='602.5' y='238.0' font-family='Roboto, Arial, sans-serif' font-size='16' fill='#37474f' font-weight='normal' text-anchor='middle'>Response</text><text x='600' y='380' font-family='Roboto, Arial, sans-serif' font-size='24' fill='#00796b' font-weight='normal' text-anchor='middle'>Sin estado (stateless) • Basado en texto • Métodos, cabeceras y códigos</text><rect id='carP1' x='0' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Anterior</title></rect><rect id='carN1' x='800' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Siguiente</title></rect></g><g opacity='0' visibility='hidden'><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='opacity' values='1;1;0;0;1' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='visible;visible;hidden;visible;visible' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><text x='600' y='90' font-family='Roboto, Arial, sans-serif' font-size='44' fill='#263238' font-weight='bold' text-anchor='middle'>3. El Servidor Web</text><rect x='390' y='160.0' width='208.0' height='60.800000000000004' rx='6' fill='#37474f' stroke='#00796b' stroke-width='3'/><circle cx='418.8' cy='190.4' r='8.0' fill='#43a047'/><rect x='444.4' y='184.0' width='128.0' height='12.8' fill='#78909c'/><rect x='390' y='230.4' width='208.0' height='60.800000000000004' rx='6' fill='#37474f' stroke='#00796b' stroke-width='3'/><circle cx='418.8' cy='260.8' r='8.0' fill='#43a047'/><rect x='444.4' y='254.4' width='128.0' height='12.8' fill='#78909c'/><rect x='390' y='300.8' width='208.0' height='60.800000000000004' rx='6' fill='#37474f' stroke='#00796b' stroke-width='3'/><circle cx='418.8' cy='331.2' r='8.0' fill='#43a047'/><rect x='444.4' y='324.8' width='128.0' height='12.8' fill='#78909c'/><rect x='620' y='160.0' width='208.0' height='60.800000000000004' rx='6' fill='#37474f' stroke='#00796b' stroke-width='3'/><circle cx='648.8' cy='190.4' r='8.0' fill='#43a047'/><rect x='674.4' y='184.0' width='128.0' height='12.8' fill='#78909c'/><rect x='620' y='230.4' width='208.0' height='60.800000000000004' rx='6' fill='#37474f' stroke='#00796b' stroke-width='3'/><circle cx='648.8' cy='260.8' r='8.0' fill='#43a047'/><rect x='674.4' y='254.4' width='128.0' height='12.8' fill='#78909c'/><rect x='620' y='300.8' width='208.0' height='60.800000000000004' rx='6' fill='#37474f' stroke='#00796b' stroke-width='3'/><circle cx='648.8' cy='331.2' r='8.0' fill='#43a047'/><rect x='674.4' y='324.8' width='128.0' height='12.8' fill='#78909c'/><text x='600' y='440' font-family='Roboto, Arial, sans-serif' font-size='24' fill='#00796b' font-weight='normal' text-anchor='middle'>Recibe, enruta y procesa las solicitudes (Apache, Nginx, IIS)</text><rect id='carP2' x='0' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Anterior</title></rect><rect id='carN2' x='800' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Siguiente</title></rect></g><g opacity='0' visibility='hidden'><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='opacity' values='1;1;0;0;1' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='visible;visible;hidden;visible;visible' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><text x='600' y='90' font-family='Roboto, Arial, sans-serif' font-size='44' fill='#263238' font-weight='bold' text-anchor='middle'>4. Lenguajes de Backend</text><rect x='90' y='190' width='150' height='120' rx='14' fill='#777bb4' stroke='#00796b' stroke-width='3'/><text x='165.0' y='259.3333333333333' font-family='Roboto, Arial, sans-serif' font-size='28' fill='#fff' font-weight='bold' text-anchor='middle'>PHP</text><rect x='265' y='190' width='150' height='120' rx='14' fill='#3c873a' stroke='#00796b' stroke-width='3'/><text x='340.0' y='259.3333333333333' font-family='Roboto, Arial, sans-serif' font-size='28' fill='#fff' font-weight='bold' text-anchor='middle'>Node.js</text><rect x='440' y='190' width='150' height='120' rx='14' fill='#306998' stroke='#00796b' stroke-width='3'/><text x='515.0' y='259.3333333333333' font-family='Roboto, Arial, sans-serif' font-size='28' fill='#fff' font-weight='bold' text-anchor='middle'>Python</text><rect x='615' y='190' width='150' height='120' rx='14' fill='#b07219' stroke='#00796b' stroke-width='3'/><text x='690.0' y='259.3333333333333' font-family='Roboto, Arial, sans-serif' font-size='28' fill='#fff' font-weight='bold' text-anchor='middle'>Java</text><rect x='790' y='190' width='150' height='120' rx='14' fill='#68217a' stroke='#00796b' stroke-width='3'/><text x='865.0' y='259.3333333333333' font-family='Roboto, Arial, sans-serif' font-size='28' fill='#fff' font-weight='bold' text-anchor='middle'>C#</text><rect x='965' y='190' width='150' height='120' rx='14' fill='#00add8' stroke='#00796b' stroke-width='3'/><text x='1040.0' y='259.3333333333333' font-family='Roboto, Arial, sans-serif' font-size='28' fill='#fff' font-weight='bold' text-anchor='middle'>Go</text><text x='600' y='420' font-family='Roboto, Arial, sans-serif' font-size='24' fill='#00796b' font-weight='normal' text-anchor='middle'>Generan contenido dinámico y se comunican con bases de datos</text><rect id='carP3' x='0' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Anterior</title></rect><rect id='carN3' x='800' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Siguiente</title></rect></g><g opacity='0' visibility='hidden'><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.7760;0.8000;0.9760;1.0000;1' dur='25s' begin='0s; carN4.click; carP1.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.5760;0.6000;0.7760;0.8000;1' dur='25s' begin='carN0.click; carP2.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.3760;0.4000;0.5760;0.6000;1' dur='25s' begin='carN1.click; carP3.click' repeatCount='indefinite'/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='hidden;visible;visible;visible;hidden;hidden' keyTimes='0;0.1760;0.2000;0.3760;0.4000;1' dur='25s' begin='carN2.click; carP4.click' repeatCount='indefinite'/><animate attributeName='opacity' values='1;1;0;0;1' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><animate attributeName='visibility' calcMode='discrete' values='visible;visible;hidden;visible;visible' keyTimes='0;0.1760;0.2000;0.9760;1' dur='25s' begin='carN3.click; carP0.click' repeatCount='indefinite'/><text x='600' y='90' font-family='Roboto, Arial, sans-serif' font-size='44' fill='#263238' font-weight='bold' text-anchor='middle'>5. Seguridad en el Servidor</text><path d='M420,178.0 L504.0,150 L588.0,178.0 V255.0 Q588.0,332.0 504.0,360.0 Q420,332.0 420,255.0 z' fill='#00796b' stroke='#fff' stroke-width='3'/><text x='504.0' y='283.0' font-family='Roboto, Arial, sans-serif' font-size='89.6' fill='#fff' font-weight='bold' text-anchor='middle'>✓</text><path d='M708.0,230.0 v-25.2 a42.0,42.0 0 0 1 84.0,0 v25.2' fill='none' stroke='#00796b' stroke-width='14.0'/><rect x='680' y='227.2' width='140.0' height='112.0' rx='14.0' fill='#00796b'/><circle cx='750.0' cy='274.8' r='14.0' fill='#212121'/><rect x='743.0' y='280.4' width='14.0' height='33.599999999999994' fill='#212121'/><text x='600' y='440' font-family='Roboto, Arial, sans-serif' font-size='24' fill='#00796b' font-weight='normal' text-anchor='middle'>HTTPS/TLS • Autenticación • Validación • Cabeceras seguras</text><rect id='carP4' x='0' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Anterior</title></rect><rect id='carN4' x='800' y='0' width='400' height='500' fill='#000' fill-opacity='0' cursor='pointer'><title>Siguiente</title></rect></g></svg>
+    </div>
+</section>
+
+<!-- Linea de tiempo -->
+<section class="container my-5" id="linea-tiempo">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Línea de tiempo: evolución de HTTP y del backend</h2>
+    <ol class="list-group z-depth-1">
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="1991">1991</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">HTTP/0.9</h3>
+            <p class="mb-0 text-muted">Tim Berners-Lee publica la primera versión: solo existe el método GET y la respuesta es HTML sin cabeceras.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="1995">1995</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">PHP y Java</h3>
+            <p class="mb-0 text-muted">Aparecen PHP (páginas personales dinámicas) y Java; en esos años el CGI ya permitía ejecutar programas en el servidor.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="1996">1996</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">HTTP/1.0 (RFC 1945)</h3>
+            <p class="mb-0 text-muted">Se añaden cabeceras, códigos de estado, tipos MIME y los métodos POST y HEAD.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="1997">1997</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">HTTP/1.1 (RFC 2068)</h3>
+            <p class="mb-0 text-muted">Conexiones persistentes (keep-alive), cabecera Host obligatoria y transferencia por fragmentos.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="2000">2000</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">HTTPS se generaliza (RFC 2818)</h3>
+            <p class="mb-0 text-muted">HTTP sobre TLS cifra la comunicación; el comercio electrónico lo vuelve indispensable.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="2002">2002</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">ASP.NET y C#</h3>
+            <p class="mb-0 text-muted">Microsoft lanza la plataforma .NET para aplicaciones web empresariales.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="2005">2005</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">Django y Ruby on Rails</h3>
+            <p class="mb-0 text-muted">Los frameworks MVC aceleran el desarrollo de aplicaciones web completas.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="2009">2009</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">Node.js y Go</h3>
+            <p class="mb-0 text-muted">JavaScript llega al servidor con un modelo asíncrono; Google presenta Go para servicios concurrentes.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="2015">2015</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">HTTP/2 (RFC 7540)</h3>
+            <p class="mb-0 text-muted">Protocolo binario, multiplexación de peticiones y compresión de cabeceras.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-primary" datetime="2022">2022</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">HTTP/3 (RFC 9114) y RFC 9110</h3>
+            <p class="mb-0 text-muted">HTTP sobre QUIC (UDP) elimina el bloqueo de cabeza de línea; la semántica de HTTP se unifica en el RFC 9110.</p>
+        </li>
+    </ol>
+</section>
+
+
+<!-- Galeria de imagenes -->
+<section class="container my-5" id="galeria">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold"><i class="fas fa-images text-success"></i> Galería de diagramas</h2>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-ciclo-http.svg" class="embed-responsive-item" width="800" height="400" alt="Ciclo de vida de una petición HTTP">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Ciclo de vida de una petición HTTP</p>
+                    <a href="imagenes/diagrama-ciclo-http.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-concurrencia.svg" class="embed-responsive-item" width="800" height="400" alt="Modelos de concurrencia de los lenguajes">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Modelos de concurrencia de los lenguajes</p>
+                    <a href="imagenes/diagrama-concurrencia.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-defensa-profundidad.svg" class="embed-responsive-item" width="800" height="400" alt="Defensa en profundidad en el servidor">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Defensa en profundidad en el servidor</p>
+                    <a href="imagenes/diagrama-defensa-profundidad.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- Accesos a los temas -->
+<section class="container mb-5">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Explora cada tema</h2>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/diagrama-ciclo-http.svg" class="card-img-top" width="400" height="320" alt="Ciclo de vida HTTP">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">1. Ciclo de Vida HTTP</h3>
+                    <p class="card-text flex-grow-1">Desde la resolución DNS hasta el renderizado: qué ocurre en cada etapa de una petición web.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-inicio-http"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/slide4-lenguajes.svg" class="card-img-top" width="400" height="320" alt="Lenguajes del servidor">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">2. Lenguajes del Servidor</h3>
+                    <p class="card-text flex-grow-1">PHP, Python, Node.js, Go, Java y C#: características, ventajas y cuándo usar cada uno.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-inicio-leng"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/slide5-seguridad.svg" class="card-img-top" width="400" height="320" alt="Seguridad en el servidor">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">3. Seguridad en el Servidor</h3>
+                    <p class="card-text flex-grow-1">TLS, autenticación, validación de entradas, cabeceras y defensa en profundidad.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-inicio-seg"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-inicio-http" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-inicio-http-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-inicio-http-t">1. Ciclo de Vida HTTP</h3>
+            <button type="button" class="close white-text" popovertarget="m-inicio-http" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Explica las seis etapas de una petición (DNS, conexión TCP/TLS, petición, procesamiento, respuesta y renderizado), los métodos y códigos de estado y la evolución HTTP/1.1 → HTTP/2 → HTTP/3.</p><p><strong>Proveedores comerciales:</strong> Nginx, Apache, Microsoft IIS, Cloudflare y Akamai.</p><p><a href='ciclo-http.html'>Ir a la sección completa →</a></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-inicio-http" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-inicio-leng" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-inicio-leng-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-inicio-leng-t">2. Lenguajes del Servidor</h3>
+            <button type="button" class="close white-text" popovertarget="m-inicio-leng" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Fichas técnicas de seis lenguajes, su modelo de ejecución y concurrencia, frameworks principales y un cuadro comparativo.</p><p><strong>Proveedores comerciales:</strong> Hostinger, Heroku, Vercel, Google Cloud Run, AWS y Microsoft Azure.</p><p><a href='lenguajes.html'>Ir a la sección completa →</a></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-inicio-leng" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-inicio-seg" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-inicio-seg-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-inicio-seg-t">3. Seguridad en el Servidor</h3>
+            <button type="button" class="close white-text" popovertarget="m-inicio-seg" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Mecanismos para proteger la aplicación: HTTPS/TLS, HSTS, autenticación con sesiones o tokens, hash de contraseñas, prevención de inyección SQL, XSS y CSRF, firewall y mínimo privilegio.</p><p><strong>Proveedores comerciales:</strong> Let's Encrypt, Cloudflare, Auth0, AWS WAF y Snyk.</p><p><a href='seguridad.html'>Ir a la sección completa →</a></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-inicio-seg" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Pie de pagina -->
+<footer class="page-footer font-small unique-color-dark mt-5 pt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Datos de autoría</h2>
+                <dl class="row mb-0 small">
+                    <dt class="col-5">Estudiante</dt><dd class="col-7">Sanchez Rangel Diego</dd>
+                    <dt class="col-5">Asignatura</dt><dd class="col-7">Programación Web</dd>
+                    <dt class="col-5">Fecha de publicación</dt><dd class="col-7"><time datetime="2026-12-08">8 de diciembre de 2026</time></dd>
+                </dl>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Enlaces rápidos</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li><a class="text-white" href="index.html">Volver al inicio</a></li>
+                    <li><a class="text-white" href="ciclo-http.html">1. Ciclo de Vida HTTP</a></li>
+                    <li><a class="text-white" href="lenguajes.html">2. Lenguajes del Servidor</a></li>
+                    <li><a class="text-white" href="seguridad.html">3. Seguridad en el Servidor</a></li>
+                    <li><a class="text-white" href="caso-estudio.html">4. Caso de Estudio y Referencias</a></li>
+                    <li><a class="text-white" href="galeria.html">Galería de imágenes</a></li>
+                    <li><a class="text-white" href="#arriba">↑ Subir al inicio de esta página</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    <div class="footer-copyright text-center py-3">© 2026 Desarrollo Web del Lado del Servidor - Sanchez Rangel Diego</div>
+</footer>
+
+</body>
+</html>

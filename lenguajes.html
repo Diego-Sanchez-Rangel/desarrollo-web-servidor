@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Desarrollo web del lado del servidor: ciclo de vida HTTP, comparativa de lenguajes y seguridad">
+    <title>Desarrollo Web del Servidor | Lenguajes del Servidor</title>
+
+    <!-- Archivos Bootstrap Locales -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/mdb.min.css">
+
+</head>
+
+<body id="arriba" class="grey lighten-4">
+
+<header>
+    <!-- Banner principal. Computadora (lg y xl): panoramico. Celular y tableta vertical: version mas alta. El titulo va encima en ambos -->
+    <div class="view d-none d-lg-block">
+        <img src="imagenes/Banner-Servidor.svg" class="img-fluid w-100" width="1920" height="360" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask flex-center flex-column text-center pt-4">
+            <h1 class="font-weight-bold white-text d-none d-xl-block">Desarrollo Web del Lado del Servidor</h1>
+            <p class="h3 font-weight-bold white-text d-xl-none mb-0">Desarrollo Web del Lado del Servidor</p>
+        </div>
+    </div>
+    <div class="view d-lg-none">
+        <img src="imagenes/Banner-Movil.svg" class="img-fluid w-100" width="800" height="480" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask rgba-black-light flex-center flex-column text-center px-3">
+            <p class="h3 font-weight-bold white-text mb-1 d-md-none">Desarrollo Web del Lado del Servidor</p>
+            <p class="h1 font-weight-bold white-text mb-2 d-none d-md-block">Desarrollo Web del Lado del Servidor</p>
+            <p class="cyan-text text-lighten-3 mb-0">Ciclo HTTP · Lenguajes · Seguridad</p>
+        </div>
+    </div>
+
+    <!-- Barra de navegacion principal: listas anidadas con el indice (los subtemas se ocultan con la clase d-none de Bootstrap) -->
+    <nav class="navbar navbar-expand navbar-dark teal darken-2 py-2 z-depth-1" aria-label="Navegación principal">
+        <div class="container-fluid px-lg-5">
+            <!-- Computadora (xl): pestañas en una fila -->
+            <a class="navbar-brand font-weight-bold mr-4 d-none d-xl-inline-block" href="index.html"><i class="fas fa-server"></i> Backend Web</a>
+            <ul class="navbar-nav flex-wrap ml-auto d-none d-xl-flex">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="lenguajes.html" aria-current="page">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+            </ul>
+            <!-- Celular, tableta y laptop pequeña: boton hamburguesa hecho con details/summary (sin JavaScript) -->
+            <details class="d-xl-none w-100">
+                <summary class="d-flex justify-content-between align-items-center">
+                    <span class="navbar-brand font-weight-bold mb-0"><i class="fas fa-server"></i> Backend Web</span>
+                    <span class="white-text px-2" title="Abrir menú"><i class="fas fa-bars fa-lg"></i></span>
+                </summary>
+                <ul class="navbar-nav flex-column pt-2">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="lenguajes.html" aria-current="page">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+</header>
+
+<!-- Migas de pan -->
+<nav aria-label="breadcrumb" class="container mt-3">
+    <ol class="breadcrumb bg-white border rounded px-3 py-2 mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">2. Lenguajes del Servidor</li>
+    </ol>
+</nav>
+
+<main>
+<section class="container mt-5">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Comparativa de lenguajes del lado del servidor</h2>
+    
+
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5">
+            <img src="imagenes/diagrama-compilado.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Compilado frente a interpretado">
+        </div>
+        <div class="col-lg-7">
+            <h3 class="h4 font-weight-bold text-primary">¿QUÉ HACE UN LENGUAJE DE BACKEND?</h3>
+            <p>Mientras HTML y CSS se ejecutan en el navegador, el lenguaje del servidor recibe la petición HTTP, aplica la lógica de negocio, consulta la base de datos y construye la respuesta. Cada lenguaje lo hace con un modelo de ejecución y de concurrencia distinto, lo que afecta rendimiento, consumo de memoria y facilidad de desarrollo.</p>
+        </div>
+    </article>
+</section>
+
+<section class="container my-5" id="interpretados">
+    <h2 class="border-bottom pb-2 mb-3 font-weight-bold">2.1 Lenguajes interpretados de propósito general: PHP y Python</h2>
+    <div class="alert alert-light border mb-4"><p>Se ejecutan línea por línea mediante un intérprete. Destacan por su facilidad de aprendizaje y su gran cantidad de bibliotecas.</p></div>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/lenguaje-php.svg" class="card-img-top" width="400" height="320" alt="Emblema de PHP">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">PHP</h3>
+                    <p class="card-text flex-grow-1">Lenguaje interpretado creado en 1995 para generar HTML dinámico; impulsa WordPress y gran parte del hosting compartido.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-php"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/lenguaje-python.svg" class="card-img-top" width="400" height="320" alt="Emblema de Python">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Python</h3>
+                    <p class="card-text flex-grow-1">Sintaxis clara y legible; muy usado para APIs, ciencia de datos e inteligencia artificial integrada a la web.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-python"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+<section class="container my-5" id="asincronos">
+    <h2 class="border-bottom pb-2 mb-3 font-weight-bold">2.2 Lenguajes orientados a concurrencia: Node.js y Go</h2>
+    <div class="alert alert-light border mb-4"><p>Diseñados para atender miles de conexiones simultáneas con pocos recursos: Node.js con un bucle de eventos y Go con goroutines.</p></div>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/lenguaje-nodejs.svg" class="card-img-top" width="400" height="320" alt="Emblema de Node.js">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Node.js</h3>
+                    <p class="card-text flex-grow-1">Entorno que ejecuta JavaScript en el servidor con un bucle de eventos no bloqueante; ideal para tiempo real.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-nodejs"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/lenguaje-go.svg" class="card-img-top" width="400" height="320" alt="Emblema de Go">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Go</h3>
+                    <p class="card-text flex-grow-1">Lenguaje compilado de Google, simple y muy eficiente en concurrencia gracias a las goroutines.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-go"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+<section class="container my-5" id="empresariales">
+    <h2 class="border-bottom pb-2 mb-3 font-weight-bold">2.3 Lenguajes empresariales: Java y C#</h2>
+    <div class="alert alert-light border mb-4"><p>Tipado estático, máquinas virtuales con JIT y ecosistemas maduros para sistemas grandes, críticos y de larga vida.</p></div>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/lenguaje-java.svg" class="card-img-top" width="400" height="320" alt="Emblema de Java">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Java</h3>
+                    <p class="card-text flex-grow-1">Lenguaje orientado a objetos que corre sobre la JVM; estándar en banca y grandes sistemas empresariales.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-java"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/lenguaje-csharp.svg" class="card-img-top" width="400" height="320" alt="Emblema de C#">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">C#</h3>
+                    <p class="card-text flex-grow-1">Lenguaje de Microsoft para la plataforma .NET; ASP.NET Core es multiplataforma y de alto rendimiento.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-csharp"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5" id="comparativa">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">2.4 Cuadro comparativo</h2>
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover bg-white mb-0">
+        <caption class="font-weight-bold">Tabla 3. Comparativa de lenguajes del lado del servidor</caption>
+        <thead class="table-primary"><tr><th scope="col">Criterio</th><th scope="col">PHP</th><th scope="col">Python</th><th scope="col">Node.js</th><th scope="col">Go</th><th scope="col">Java</th><th scope="col">C#</th></tr></thead>
+        <tbody><tr><th scope='row'>Año</th><td>1995</td><td>1991</td><td>2009</td><td>2009</td><td>1995</td><td>2002</td></tr><tr><th scope='row'>Ejecución</th><td>Interpretado + JIT</td><td>Interpretado</td><td>JIT (V8)</td><td>Compilado nativo</td><td>Bytecode + JIT (JVM)</td><td>IL + JIT (CLR)</td></tr><tr><th scope='row'>Tipado</th><td>Dinámico</td><td>Dinámico</td><td>Dinámico (TS: estático)</td><td>Estático</td><td>Estático</td><td>Estático</td></tr><tr><th scope='row'>Concurrencia</th><td>Proceso por petición</td><td>WSGI / ASGI</td><td>Event loop</td><td>Goroutines</td><td>Hilos / hilos virtuales</td><td>async/await</td></tr><tr><th scope='row'>Rendimiento relativo</th><td>Medio</td><td>Medio-bajo</td><td>Alto en E/S</td><td>Muy alto</td><td>Alto</td><td>Muy alto</td></tr><tr><th scope='row'>Curva de aprendizaje</th><td>Baja</td><td>Baja</td><td>Media</td><td>Media</td><td>Alta</td><td>Media-alta</td></tr><tr><th scope='row'>Framework principal</th><td>Laravel</td><td>Django</td><td>Express</td><td>Gin</td><td>Spring Boot</td><td>ASP.NET Core</td></tr><tr><th scope='row'>Ideal para</th><td>Sitios y CMS</td><td>APIs, datos, IA</td><td>Tiempo real, APIs</td><td>Microservicios</td><td>Sistemas empresariales</td><td>Empresas, nube Azure</td></tr></tbody>
+        <tfoot><tr><td colspan="7">El rendimiento es relativo y depende de la configuración, el framework y el tipo de carga (E/S frente a cálculo intensivo).</td></tr></tfoot>
+    </table>
+    </div>
+</section>
+
+<section class="container my-5" id="faq-lenguajes">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Preguntas frecuentes sobre lenguajes</h2>
+    <div>
+        <details class="card mb-2 z-depth-1" open>
+            <summary class="card-header font-weight-bold">¿Cuál es el «mejor» lenguaje para el servidor?</summary>
+            <div class="card-body"><p>No existe uno mejor en absoluto: depende del proyecto, del equipo y de la infraestructura. Un blog se resuelve rápido con PHP; una API de IA con Python; un chat en tiempo real con Node.js; microservicios de alto tráfico con Go; un sistema bancario con Java o C#.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿Qué diferencia hay entre compilado e interpretado?</summary>
+            <div class="card-body"><p>Un lenguaje compilado (Go) se traduce a código máquina antes de ejecutarse, por lo que arranca y corre más rápido. Uno interpretado (PHP, Python) se lee y ejecuta en tiempo real. Java y C# están en medio: compilan a un código intermedio que una máquina virtual optimiza con JIT mientras se ejecuta.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿Qué es un framework y por qué se usa?</summary>
+            <div class="card-body"><p>Es un conjunto de herramientas y convenciones que resuelve tareas repetidas: enrutamiento, acceso a base de datos (ORM), plantillas, autenticación y protección contra ataques comunes. Reduce errores y acelera el desarrollo.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿El lenguaje influye en la seguridad?</summary>
+            <div class="card-body"><p>Influye poco frente a las buenas prácticas. Los frameworks modernos de todos estos lenguajes incluyen consultas parametrizadas, escape de HTML y tokens anti-CSRF; las vulnerabilidades suelen surgir cuando el programador los omite o no actualiza las dependencias.</p></div>
+        </details>
+    </div>
+</section>
+<!-- Galeria de imagenes -->
+<section class="container my-5" id="galeria">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold"><i class="fas fa-images text-success"></i> Galería de diagramas de lenguajes</h2>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-concurrencia.svg" class="embed-responsive-item" width="800" height="400" alt="Modelos de concurrencia">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Modelos de concurrencia</p>
+                    <a href="imagenes/diagrama-concurrencia.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-pilas.svg" class="embed-responsive-item" width="800" height="400" alt="Pila tecnológica típica por lenguaje">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Pila tecnológica típica por lenguaje</p>
+                    <a href="imagenes/diagrama-pilas.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-compilado.svg" class="embed-responsive-item" width="800" height="400" alt="Compilado frente a interpretado">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Compilado frente a interpretado</p>
+                    <a href="imagenes/diagrama-compilado.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-php" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-php-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-php-t">Ficha técnica: PHP</h3>
+            <button type="button" class="close white-text" popovertarget="m-php" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Creador / año</dt><dd>Rasmus Lerdorf, 1995</dd><dt>Ejecución</dt><dd>Interpretado por el Zend Engine con caché de código (OPcache); desde PHP 8 incluye compilador JIT.</dd><dt>Tipado</dt><dd>Dinámico, con declaraciones de tipo opcionales.</dd><dt>Concurrencia</dt><dd>Un proceso por petición (PHP-FPM).</dd><dt>Frameworks</dt><dd>Laravel, Symfony, CodeIgniter.</dd><dt>Ventajas</dt><dd>Curva de aprendizaje baja, hosting barato y abundante, enorme comunidad.</dd><dt>Desventajas</dt><dd>Código heredado inconsistente; menos adecuado para tiempo real.</dd><dt>Uso real</dt><dd>WordPress, Wikipedia (MediaWiki), Moodle.</dd><dt>Proveedores comerciales</dt><dd>Hostinger, SiteGround y GoDaddy (hosting compartido con cPanel); Laravel Forge.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-php" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-python" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-python-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-python-t">Ficha técnica: Python</h3>
+            <button type="button" class="close white-text" popovertarget="m-python" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Creador / año</dt><dd>Guido van Rossum, 1991</dd><dt>Ejecución</dt><dd>Interpretado (CPython) a partir de bytecode.</dd><dt>Tipado</dt><dd>Dinámico y fuerte, con anotaciones de tipo opcionales.</dd><dt>Concurrencia</dt><dd>Procesos o hilos vía WSGI (Gunicorn); asíncrono con ASGI (Uvicorn).</dd><dt>Frameworks</dt><dd>Django, Flask, FastAPI.</dd><dt>Ventajas</dt><dd>Productividad, bibliotecas para datos e IA, Django incluye panel de administración.</dd><dt>Desventajas</dt><dd>Menor rendimiento bruto que lenguajes compilados.</dd><dt>Uso real</dt><dd>Instagram (Django), Spotify y Netflix en servicios internos.</dd><dt>Proveedores comerciales</dt><dd>Heroku, PythonAnywhere y Google App Engine.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-python" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-nodejs" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-nodejs-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-nodejs-t">Ficha técnica: Node.js</h3>
+            <button type="button" class="close white-text" popovertarget="m-nodejs" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Creador / año</dt><dd>Ryan Dahl, 2009</dd><dt>Ejecución</dt><dd>Motor V8 de Google con compilación JIT.</dd><dt>Tipado</dt><dd>Dinámico (TypeScript añade tipado estático).</dd><dt>Concurrencia</dt><dd>Un hilo con bucle de eventos y E/S asíncrona.</dd><dt>Frameworks</dt><dd>Express, NestJS, Fastify, Next.js.</dd><dt>Ventajas</dt><dd>Mismo lenguaje en cliente y servidor, gestor npm, excelente para chats y APIs.</dd><dt>Desventajas</dt><dd>Tareas intensivas de CPU bloquean el bucle de eventos.</dd><dt>Uso real</dt><dd>PayPal, LinkedIn, Netflix (capa web).</dd><dt>Proveedores comerciales</dt><dd>Vercel, Render y Heroku.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-nodejs" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-go" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-go-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-go-t">Ficha técnica: Go</h3>
+            <button type="button" class="close white-text" popovertarget="m-go" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Creador / año</dt><dd>Google (Griesemer, Pike, Thompson), 2009</dd><dt>Ejecución</dt><dd>Compilado a código máquina; genera un único binario.</dd><dt>Tipado</dt><dd>Estático y fuerte.</dd><dt>Concurrencia</dt><dd>Goroutines y canales: miles de tareas ligeras.</dd><dt>Frameworks</dt><dd>Biblioteca estándar net/http, Gin, Echo, Fiber.</dd><dt>Ventajas</dt><dd>Alto rendimiento, bajo consumo de memoria, despliegue sencillo.</dd><dt>Desventajas</dt><dd>Ecosistema web menos extenso; lenguaje deliberadamente minimalista.</dd><dt>Uso real</dt><dd>Docker, Kubernetes, servicios de Uber y Twitch.</dd><dt>Proveedores comerciales</dt><dd>Google Cloud Run, Fly.io y AWS Lambda.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-go" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-java" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-java-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-java-t">Ficha técnica: Java</h3>
+            <button type="button" class="close white-text" popovertarget="m-java" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Creador / año</dt><dd>Sun Microsystems (James Gosling), 1995</dd><dt>Ejecución</dt><dd>Compilado a bytecode y ejecutado por la JVM con JIT.</dd><dt>Tipado</dt><dd>Estático y fuerte.</dd><dt>Concurrencia</dt><dd>Multihilo; hilos virtuales desde Java 21.</dd><dt>Frameworks</dt><dd>Spring Boot, Jakarta EE, Quarkus.</dd><dt>Ventajas</dt><dd>Robustez, escalabilidad, enorme ecosistema empresarial.</dd><dt>Desventajas</dt><dd>Más código para tareas simples y mayor consumo de memoria.</dd><dt>Uso real</dt><dd>Sistemas bancarios, Amazon, LinkedIn.</dd><dt>Proveedores comerciales</dt><dd>AWS Elastic Beanstalk, Red Hat OpenShift y Oracle Cloud.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-java" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-csharp" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-csharp-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-csharp-t">Ficha técnica: C#</h3>
+            <button type="button" class="close white-text" popovertarget="m-csharp" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Creador / año</dt><dd>Microsoft (Anders Hejlsberg), 2000–2002</dd><dt>Ejecución</dt><dd>Compilado a código intermedio (IL) y ejecutado por el CLR con JIT.</dd><dt>Tipado</dt><dd>Estático y fuerte.</dd><dt>Concurrencia</dt><dd>Multihilo con async/await.</dd><dt>Frameworks</dt><dd>ASP.NET Core, Blazor.</dd><dt>Ventajas</dt><dd>Excelente rendimiento, herramientas de Visual Studio, integración con Azure.</dd><dt>Desventajas</dt><dd>Ecosistema muy ligado a Microsoft.</dd><dt>Uso real</dt><dd>Stack Overflow, sistemas corporativos y gubernamentales.</dd><dt>Proveedores comerciales</dt><dd>Microsoft Azure App Service y AWS Elastic Beanstalk.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-csharp" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Pie de pagina -->
+<footer class="page-footer font-small unique-color-dark mt-5 pt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Datos de autoría</h2>
+                <dl class="row mb-0 small">
+                    <dt class="col-5">Estudiante</dt><dd class="col-7">Sanchez Rangel Diego</dd>
+                    <dt class="col-5">Asignatura</dt><dd class="col-7">Programación Web</dd>
+                    <dt class="col-5">Fecha de publicación</dt><dd class="col-7"><time datetime="2026-12-08">8 de diciembre de 2026</time></dd>
+                </dl>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Enlaces rápidos</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li><a class="text-white" href="index.html">Volver al inicio</a></li>
+                    <li><a class="text-white" href="ciclo-http.html">1. Ciclo de Vida HTTP</a></li>
+                    <li><a class="text-white" href="lenguajes.html">2. Lenguajes del Servidor</a></li>
+                    <li><a class="text-white" href="seguridad.html">3. Seguridad en el Servidor</a></li>
+                    <li><a class="text-white" href="caso-estudio.html">4. Caso de Estudio y Referencias</a></li>
+                    <li><a class="text-white" href="galeria.html">Galería de imágenes</a></li>
+                    <li><a class="text-white" href="#arriba">↑ Subir al inicio de esta página</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    <div class="footer-copyright text-center py-3">© 2026 Desarrollo Web del Lado del Servidor - Sanchez Rangel Diego</div>
+</footer>
+
+</body>
+</html>

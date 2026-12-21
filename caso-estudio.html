@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Desarrollo web del lado del servidor: ciclo de vida HTTP, comparativa de lenguajes y seguridad">
+    <title>Desarrollo Web del Servidor | Caso de Estudio y Referencias</title>
+
+    <!-- Archivos Bootstrap Locales -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/mdb.min.css">
+
+</head>
+
+<body id="arriba" class="grey lighten-4">
+
+<header>
+    <!-- Banner principal. Computadora (lg y xl): panoramico. Celular y tableta vertical: version mas alta. El titulo va encima en ambos -->
+    <div class="view d-none d-lg-block">
+        <img src="imagenes/Banner-Servidor.svg" class="img-fluid w-100" width="1920" height="360" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask flex-center flex-column text-center pt-4">
+            <h1 class="font-weight-bold white-text d-none d-xl-block">Desarrollo Web del Lado del Servidor</h1>
+            <p class="h3 font-weight-bold white-text d-xl-none mb-0">Desarrollo Web del Lado del Servidor</p>
+        </div>
+    </div>
+    <div class="view d-lg-none">
+        <img src="imagenes/Banner-Movil.svg" class="img-fluid w-100" width="800" height="480" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask rgba-black-light flex-center flex-column text-center px-3">
+            <p class="h3 font-weight-bold white-text mb-1 d-md-none">Desarrollo Web del Lado del Servidor</p>
+            <p class="h1 font-weight-bold white-text mb-2 d-none d-md-block">Desarrollo Web del Lado del Servidor</p>
+            <p class="cyan-text text-lighten-3 mb-0">Ciclo HTTP · Lenguajes · Seguridad</p>
+        </div>
+    </div>
+
+    <!-- Barra de navegacion principal: listas anidadas con el indice (los subtemas se ocultan con la clase d-none de Bootstrap) -->
+    <nav class="navbar navbar-expand navbar-dark teal darken-2 py-2 z-depth-1" aria-label="Navegación principal">
+        <div class="container-fluid px-lg-5">
+            <!-- Computadora (xl): pestañas en una fila -->
+            <a class="navbar-brand font-weight-bold mr-4 d-none d-xl-inline-block" href="index.html"><i class="fas fa-server"></i> Backend Web</a>
+            <ul class="navbar-nav flex-wrap ml-auto d-none d-xl-flex">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="caso-estudio.html" aria-current="page">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+            </ul>
+            <!-- Celular, tableta y laptop pequeña: boton hamburguesa hecho con details/summary (sin JavaScript) -->
+            <details class="d-xl-none w-100">
+                <summary class="d-flex justify-content-between align-items-center">
+                    <span class="navbar-brand font-weight-bold mb-0"><i class="fas fa-server"></i> Backend Web</span>
+                    <span class="white-text px-2" title="Abrir menú"><i class="fas fa-bars fa-lg"></i></span>
+                </summary>
+                <ul class="navbar-nav flex-column pt-2">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="caso-estudio.html" aria-current="page">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+</header>
+
+<!-- Migas de pan -->
+<nav aria-label="breadcrumb" class="container mt-3">
+    <ol class="breadcrumb bg-white border rounded px-3 py-2 mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">4. Caso de Estudio y Referencias</li>
+    </ol>
+</nav>
+
+<main>
+<section class="container mt-5" id="caso">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">4.1 Caso de estudio: la brecha de Equifax (2017)</h2>
+    
+
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5">
+            <img src="imagenes/diagrama-inyeccion-sql.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Diagrama de ataque a una aplicación web">
+        </div>
+        <div class="col-lg-7">
+            <h3 class="h4 font-weight-bold text-primary">- CONTEXTO</h3>
+            <p>Equifax es una de las tres grandes agencias de crédito de Estados Unidos. En 2017 sufrió una de las mayores filtraciones de datos de la historia: nombres, números de seguro social, fechas de nacimiento y direcciones de cerca de 148 millones de personas. El origen fue una aplicación web en Java con una versión vulnerable del framework Apache Struts, es decir, un fallo de <strong>seguridad en el servidor</strong>.</p>
+        </div>
+    </article>
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5 order-lg-2">
+            <img src="imagenes/seg-firewall.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Petición HTTP maliciosa">
+        </div>
+        <div class="col-lg-7 order-lg-1">
+            <h3 class="h4 font-weight-bold text-primary">- ¿CÓMO OCURRIÓ? EL CICLO HTTP COMO VÍA DE ATAQUE</h3>
+            <p>La falla CVE-2017-5638 se activaba con una cabecera HTTP <code>Content-Type</code> manipulada: al procesar la petición (paso 4 del ciclo de vida HTTP), Struts ejecutaba el código incluido por el atacante. Así se instalaron <em>web shells</em> que daban control remoto del servidor. Según el informe de la GAO, los atacantes realizaron unas 9,000 consultas a 51 bases de datos antes de ser descubiertos.</p>
+        </div>
+    </article>
+    <h3 class="h4 font-weight-bold mt-5 mb-3">Cronología del incidente</h3>
+    <ol class="list-group z-depth-1">
+        <li class="list-group-item">
+            <time class="badge badge badge-danger" datetime="2017-03-07">7 mar 2017</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">Se publica la vulnerabilidad</h3>
+            <p class="mb-0 text-muted">Apache Struts, framework web de Java, publica el parche para la falla crítica CVE-2017-5638, que permite ejecutar comandos de forma remota.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-danger" datetime="2017-03-08">8 mar 2017</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">Alerta oficial</h3>
+            <p class="mb-0 text-muted">El gobierno de EE. UU. alerta a Equifax; su propia política exigía parchear fallas críticas en 48 horas, pero el portal de disputas (ACIS) no se actualizó.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-danger" datetime="2017-05-13">13 may 2017</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">Inicia el ataque</h3>
+            <p class="mb-0 text-muted">Los atacantes explotan la falla, instalan web shells y encuentran credenciales guardadas sin cifrar que les permiten moverse a otras bases de datos.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-danger" datetime="2017-07-29">29 jul 2017</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">Detección</h3>
+            <p class="mb-0 text-muted">Al renovar un certificado SSL vencido del equipo que inspeccionaba el tráfico cifrado, el personal detecta tráfico sospechoso; el ataque había durado 76 días.</p>
+        </li>
+        <li class="list-group-item">
+            <time class="badge badge badge-danger" datetime="2017-09-07">7 sep 2017</time>
+            <h3 class="h5 font-weight-bold mt-2 mb-1">Anuncio público</h3>
+            <p class="mb-0 text-muted">Equifax anuncia el incidente; la cifra de personas afectadas se eleva después a cerca de 148 millones.</p>
+        </li>
+    </ol>
+</section>
+
+<section class="container my-5" id="lecciones">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">4.2 Lecciones aprendidas</h2>
+    <div class="table-responsive mb-4">
+    <table class="table table-bordered table-striped table-hover bg-white mb-0">
+        <caption class="font-weight-bold">Tabla 6. Fallas del caso y mecanismo de seguridad que las habría evitado</caption>
+        <thead class="table-primary"><tr><th scope="col">Falla</th><th scope="col">Consecuencia</th><th scope="col">Mecanismo (ver sección)</th></tr></thead>
+        <tbody><tr><th scope='row'>Software sin parchear</th><td>Struts vulnerable durante más de dos meses</td><td><a href='seguridad.html#infraestructura'>3.4 Mínimo privilegio y actualizaciones</a></td></tr><tr><th scope='row'>Ejecución remota de código</th><td>La petición HTTP maliciosa no fue filtrada</td><td><a href='seguridad.html#infraestructura'>3.4 Firewall y WAF</a></td></tr><tr><th scope='row'>Credenciales en texto plano</th><td>Permitieron acceder a más bases de datos</td><td><a href='seguridad.html#autenticacion'>3.2 Hash y gestión de secretos</a></td></tr><tr><th scope='row'>Falta de segmentación</th><td>Desde un servidor se alcanzaron decenas de bases de datos</td><td><a href='seguridad.html#infraestructura'>3.4 Defensa en profundidad</a></td></tr><tr><th scope='row'>Certificado vencido</th><td>El tráfico cifrado dejó de inspeccionarse</td><td><a href='seguridad.html#transporte'>3.1 Gestión de certificados TLS</a></td></tr></tbody>
+    </table>
+    </div>
+    <div class="alert alert-primary"><p class="mb-0"><strong>Conclusión:</strong> el comité de supervisión de la Cámara de Representantes de EE. UU. calificó la brecha como totalmente prevenible. No hizo falta un ataque sofisticado: bastó una petición HTTP contra un servidor sin actualizar. El caso demuestra que el ciclo HTTP, el lenguaje y el framework elegidos y los mecanismos de seguridad forman un solo sistema: si una pieza falla, todo el servidor queda expuesto.</p></div>
+    <p class="mt-4"><button type="button" class="btn btn-primary" popovertarget="m-caso">Ver ficha técnica del caso</button></p>
+</section>
+
+<section class="container my-5" id="faq-caso">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Preguntas frecuentes del caso</h2>
+    <div>
+        <details class="card mb-2 z-depth-1" open>
+            <summary class="card-header font-weight-bold">¿El problema fue el lenguaje Java?</summary>
+            <div class="card-body"><p>No. La falla estaba en una versión específica de un framework (Apache Struts 2) y ya existía un parche. El problema fue de gestión: no se aplicó la actualización a tiempo.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿HTTPS habría evitado el ataque?</summary>
+            <div class="card-body"><p>No. La petición maliciosa podía viajar cifrada; de hecho, el tráfico cifrado no se estaba inspeccionando por un certificado vencido. HTTPS protege el transporte, no la lógica del servidor.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿Qué práctica habría tenido mayor impacto?</summary>
+            <div class="card-body"><p>Aplicar el parche dentro del plazo de 48 horas que marcaba la propia política de la empresa, junto con un inventario actualizado del software que corría en cada servidor.</p></div>
+        </details>
+    </div>
+</section>
+
+<section class="container my-5" id="referencias">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">4.3 Referencias</h2>
+    <div class="card card-body z-depth-1">
+    <ol>
+        <li>Fielding, R., Nottingham, M. y Reschke, J. (2022). <cite>RFC 9110: HTTP Semantics</cite>. IETF. https://www.rfc-editor.org/rfc/rfc9110</li>
+        <li>Thomson, M. y Benfield, C. (2022). <cite>RFC 9113: HTTP/2</cite>. IETF. https://www.rfc-editor.org/rfc/rfc9113</li>
+        <li>Bishop, M. (2022). <cite>RFC 9114: HTTP/3</cite>. IETF. https://www.rfc-editor.org/rfc/rfc9114</li>
+        <li>Rescorla, E. (2018). <cite>RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3</cite>. IETF.</li>
+        <li>OWASP Foundation. (2021). <cite>OWASP Top 10: The Ten Most Critical Web Application Security Risks</cite>. https://owasp.org/Top10/</li>
+        <li>OWASP Foundation. <cite>Password Storage Cheat Sheet</cite>. https://cheatsheetseries.owasp.org/</li>
+        <li>Mozilla Developer Network. <cite>Descripción general de HTTP</cite>. https://developer.mozilla.org/es/docs/Web/HTTP</li>
+        <li>U.S. Government Accountability Office. (2018). <cite>Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach</cite> (GAO-18-559).</li>
+        <li>U.S. House Committee on Oversight and Government Reform. (2018). <cite>The Equifax Data Breach</cite>. https://oversight.house.gov/</li>
+        <li>Documentación oficial de PHP, Python, Node.js, Go, Java (Oracle) y .NET (Microsoft Learn).</li>
+    </ol>
+    </div>
+</section>
+
+<!-- Galeria de imagenes -->
+<section class="container my-5" id="galeria">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold"><i class="fas fa-images text-success"></i> Galería de diagramas relacionados</h2>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-inyeccion-sql.svg" class="embed-responsive-item" width="800" height="400" alt="Ataque por inyección de código">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Ataque por inyección de código</p>
+                    <a href="imagenes/diagrama-inyeccion-sql.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-defensa-profundidad.svg" class="embed-responsive-item" width="800" height="400" alt="Capas que debieron contener el ataque">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Capas que debieron contener el ataque</p>
+                    <a href="imagenes/diagrama-defensa-profundidad.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-ciclo-http.svg" class="embed-responsive-item" width="800" height="400" alt="Etapa del ciclo HTTP explotada">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Etapa del ciclo HTTP explotada</p>
+                    <a href="imagenes/diagrama-ciclo-http.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-caso" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-caso-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-caso-t">Ficha técnica: Equifax 2017</h3>
+            <button type="button" class="close white-text" popovertarget="m-caso" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            
+            <dl>
+                <dt>Organización</dt><dd>Equifax Inc., agencia de reportes de crédito (EE. UU.)</dd>
+                <dt>Vulnerabilidad</dt><dd>CVE-2017-5638, Apache Struts 2 (ejecución remota de código vía cabecera Content-Type)</dd>
+                <dt>Sistema afectado</dt><dd>Portal web de disputas de consumidores (ACIS)</dd>
+                <dt>Duración</dt><dd>76 días sin ser detectado (13 de mayo – 29 de julio de 2017)</dd>
+                <dt>Personas afectadas</dt><dd>Cerca de 148 millones</dd>
+                <dt>Fallas principales</dt><dd>Parche no aplicado, credenciales sin cifrar, red sin segmentar, certificado de monitoreo vencido</dd>
+                <dt>Fuentes</dt><dd>Informe GAO-18-559 e informe del Comité de Supervisión de la Cámara (2018)</dd>
+            </dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-caso" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Pie de pagina -->
+<footer class="page-footer font-small unique-color-dark mt-5 pt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Datos de autoría</h2>
+                <dl class="row mb-0 small">
+                    <dt class="col-5">Estudiante</dt><dd class="col-7">Sanchez Rangel Diego</dd>
+                    <dt class="col-5">Asignatura</dt><dd class="col-7">Programación Web</dd>
+                    <dt class="col-5">Fecha de publicación</dt><dd class="col-7"><time datetime="2026-12-08">8 de diciembre de 2026</time></dd>
+                </dl>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Enlaces rápidos</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li><a class="text-white" href="index.html">Volver al inicio</a></li>
+                    <li><a class="text-white" href="ciclo-http.html">1. Ciclo de Vida HTTP</a></li>
+                    <li><a class="text-white" href="lenguajes.html">2. Lenguajes del Servidor</a></li>
+                    <li><a class="text-white" href="seguridad.html">3. Seguridad en el Servidor</a></li>
+                    <li><a class="text-white" href="caso-estudio.html">4. Caso de Estudio y Referencias</a></li>
+                    <li><a class="text-white" href="galeria.html">Galería de imágenes</a></li>
+                    <li><a class="text-white" href="#arriba">↑ Subir al inicio de esta página</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    <div class="footer-copyright text-center py-3">© 2026 Desarrollo Web del Lado del Servidor - Sanchez Rangel Diego</div>
+</footer>
+
+</body>
+</html>

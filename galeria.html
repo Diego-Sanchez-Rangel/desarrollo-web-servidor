@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Desarrollo web del lado del servidor: ciclo de vida HTTP, comparativa de lenguajes y seguridad">
+    <title>Desarrollo Web del Servidor | Galería</title>
+
+    <!-- Archivos Bootstrap Locales -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/mdb.min.css">
+
+</head>
+
+<body id="arriba" class="grey lighten-4">
+
+<header>
+    <!-- Banner principal. Computadora (lg y xl): panoramico. Celular y tableta vertical: version mas alta. El titulo va encima en ambos -->
+    <div class="view d-none d-lg-block">
+        <img src="imagenes/Banner-Servidor.svg" class="img-fluid w-100" width="1920" height="360" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask flex-center flex-column text-center pt-4">
+            <h1 class="font-weight-bold white-text d-none d-xl-block">Desarrollo Web del Lado del Servidor</h1>
+            <p class="h3 font-weight-bold white-text d-xl-none mb-0">Desarrollo Web del Lado del Servidor</p>
+        </div>
+    </div>
+    <div class="view d-lg-none">
+        <img src="imagenes/Banner-Movil.svg" class="img-fluid w-100" width="800" height="480" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask rgba-black-light flex-center flex-column text-center px-3">
+            <p class="h3 font-weight-bold white-text mb-1 d-md-none">Desarrollo Web del Lado del Servidor</p>
+            <p class="h1 font-weight-bold white-text mb-2 d-none d-md-block">Desarrollo Web del Lado del Servidor</p>
+            <p class="cyan-text text-lighten-3 mb-0">Ciclo HTTP · Lenguajes · Seguridad</p>
+        </div>
+    </div>
+
+    <!-- Barra de navegacion principal: listas anidadas con el indice (los subtemas se ocultan con la clase d-none de Bootstrap) -->
+    <nav class="navbar navbar-expand navbar-dark teal darken-2 py-2 z-depth-1" aria-label="Navegación principal">
+        <div class="container-fluid px-lg-5">
+            <!-- Computadora (xl): pestañas en una fila -->
+            <a class="navbar-brand font-weight-bold mr-4 d-none d-xl-inline-block" href="index.html"><i class="fas fa-server"></i> Backend Web</a>
+            <ul class="navbar-nav flex-wrap ml-auto d-none d-xl-flex">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="galeria.html" aria-current="page">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+            </ul>
+            <!-- Celular, tableta y laptop pequeña: boton hamburguesa hecho con details/summary (sin JavaScript) -->
+            <details class="d-xl-none w-100">
+                <summary class="d-flex justify-content-between align-items-center">
+                    <span class="navbar-brand font-weight-bold mb-0"><i class="fas fa-server"></i> Backend Web</span>
+                    <span class="white-text px-2" title="Abrir menú"><i class="fas fa-bars fa-lg"></i></span>
+                </summary>
+                <ul class="navbar-nav flex-column pt-2">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="seguridad.html">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="galeria.html" aria-current="page">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+</header>
+
+<!-- Migas de pan -->
+<nav aria-label="breadcrumb" class="container mt-3">
+    <ol class="breadcrumb bg-white border rounded px-3 py-2 mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Galería de Imágenes</li>
+    </ol>
+</nav>
+
+<main>
+<section class="container my-5" id="filtros">
+    <h2 class="font-weight-bold border-left border-success pl-3 mb-4">Galería de Imágenes</h2>
+    <!-- Filtros: cada pestaña es un enlace a la pagina de esa categoria (sin JavaScript) -->
+    <nav aria-label="Filtros de la galería">
+        <ul class="nav nav-tabs">
+            <li class="nav-item"><a class="nav-link active font-weight-bold" href="galeria.html#filtros" aria-current="page">TODOS</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria-pilares.html#filtros">PILARES</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria-http.html#filtros">CICLO HTTP</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria-lenguajes.html#filtros">LENGUAJES</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria-seguridad.html#filtros">SEGURIDAD</a></li>
+        </ul>
+    </nav>
+    <p class="text-muted small mt-3">Mostrando 36 de 36 imágenes.</p>
+    <div class="row mt-2">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/Banner-Servidor.svg" class="embed-responsive-item" width="1920" height="360" alt="Banner principal del sitio">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Banner principal del sitio</p>
+                    <a href="imagenes/Banner-Servidor.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/intro-cliente-servidor.svg" class="embed-responsive-item" width="450" height="360" alt="Esquema cliente-servidor">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Esquema cliente-servidor</p>
+                    <a href="imagenes/intro-cliente-servidor.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/slide1-cliente.svg" class="embed-responsive-item" width="1200" height="500" alt="Pilar 1: el cliente">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Pilar 1: el cliente</p>
+                    <a href="imagenes/slide1-cliente.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/slide2-protocolo.svg" class="embed-responsive-item" width="1200" height="500" alt="Pilar 2: el protocolo HTTP">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Pilar 2: el protocolo HTTP</p>
+                    <a href="imagenes/slide2-protocolo.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/slide3-servidor.svg" class="embed-responsive-item" width="1200" height="500" alt="Pilar 3: el servidor web">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Pilar 3: el servidor web</p>
+                    <a href="imagenes/slide3-servidor.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/slide4-lenguajes.svg" class="embed-responsive-item" width="1200" height="500" alt="Pilar 4: lenguajes de backend">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Pilar 4: lenguajes de backend</p>
+                    <a href="imagenes/slide4-lenguajes.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/slide5-seguridad.svg" class="embed-responsive-item" width="1200" height="500" alt="Pilar 5: seguridad">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Pilar 5: seguridad</p>
+                    <a href="imagenes/slide5-seguridad.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/paso1-dns.svg" class="embed-responsive-item" width="450" height="320" alt="Paso 1: resolución DNS">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Paso 1: resolución DNS</p>
+                    <a href="imagenes/paso1-dns.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/paso2-tcp-tls.svg" class="embed-responsive-item" width="450" height="320" alt="Paso 2: conexión TCP y TLS">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Paso 2: conexión TCP y TLS</p>
+                    <a href="imagenes/paso2-tcp-tls.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/paso3-request.svg" class="embed-responsive-item" width="450" height="320" alt="Paso 3: petición HTTP">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Paso 3: petición HTTP</p>
+                    <a href="imagenes/paso3-request.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/paso4-procesamiento.svg" class="embed-responsive-item" width="450" height="320" alt="Paso 4: procesamiento en el servidor">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Paso 4: procesamiento en el servidor</p>
+                    <a href="imagenes/paso4-procesamiento.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/paso5-response.svg" class="embed-responsive-item" width="450" height="320" alt="Paso 5: respuesta HTTP">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Paso 5: respuesta HTTP</p>
+                    <a href="imagenes/paso5-response.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/paso6-render.svg" class="embed-responsive-item" width="450" height="320" alt="Paso 6: renderizado y cierre">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Paso 6: renderizado y cierre</p>
+                    <a href="imagenes/paso6-render.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-ciclo-http.svg" class="embed-responsive-item" width="800" height="400" alt="Línea de vida de una petición">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Línea de vida de una petición</p>
+                    <a href="imagenes/diagrama-ciclo-http.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-codigos-estado.svg" class="embed-responsive-item" width="800" height="400" alt="Familias de códigos de estado">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Familias de códigos de estado</p>
+                    <a href="imagenes/diagrama-codigos-estado.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-versiones-http.svg" class="embed-responsive-item" width="800" height="400" alt="HTTP/1.1 vs HTTP/2 vs HTTP/3">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">HTTP/1.1 vs HTTP/2 vs HTTP/3</p>
+                    <a href="imagenes/diagrama-versiones-http.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/lenguaje-php.svg" class="embed-responsive-item" width="400" height="320" alt="PHP">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">PHP</p>
+                    <a href="imagenes/lenguaje-php.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/lenguaje-python.svg" class="embed-responsive-item" width="400" height="320" alt="Python">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Python</p>
+                    <a href="imagenes/lenguaje-python.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/lenguaje-nodejs.svg" class="embed-responsive-item" width="400" height="320" alt="Node.js">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Node.js</p>
+                    <a href="imagenes/lenguaje-nodejs.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/lenguaje-go.svg" class="embed-responsive-item" width="400" height="320" alt="Go">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Go</p>
+                    <a href="imagenes/lenguaje-go.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/lenguaje-java.svg" class="embed-responsive-item" width="400" height="320" alt="Java">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Java</p>
+                    <a href="imagenes/lenguaje-java.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/lenguaje-csharp.svg" class="embed-responsive-item" width="400" height="320" alt="C#">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">C#</p>
+                    <a href="imagenes/lenguaje-csharp.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-compilado.svg" class="embed-responsive-item" width="800" height="400" alt="Compilado vs interpretado">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Compilado vs interpretado</p>
+                    <a href="imagenes/diagrama-compilado.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-concurrencia.svg" class="embed-responsive-item" width="800" height="400" alt="Modelos de concurrencia">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Modelos de concurrencia</p>
+                    <a href="imagenes/diagrama-concurrencia.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-pilas.svg" class="embed-responsive-item" width="800" height="400" alt="Pila tecnológica por lenguaje">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Pila tecnológica por lenguaje</p>
+                    <a href="imagenes/diagrama-pilas.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/seg-https.svg" class="embed-responsive-item" width="400" height="320" alt="HTTPS / TLS">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">HTTPS / TLS</p>
+                    <a href="imagenes/seg-https.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/seg-cabeceras.svg" class="embed-responsive-item" width="400" height="320" alt="Cabeceras de seguridad">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Cabeceras de seguridad</p>
+                    <a href="imagenes/seg-cabeceras.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/seg-autenticacion.svg" class="embed-responsive-item" width="400" height="320" alt="Autenticación y sesiones">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Autenticación y sesiones</p>
+                    <a href="imagenes/seg-autenticacion.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/seg-contrasenas.svg" class="embed-responsive-item" width="400" height="320" alt="Hash de contraseñas">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Hash de contraseñas</p>
+                    <a href="imagenes/seg-contrasenas.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/seg-validacion.svg" class="embed-responsive-item" width="400" height="320" alt="Validación de entradas">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Validación de entradas</p>
+                    <a href="imagenes/seg-validacion.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/seg-xss-csrf.svg" class="embed-responsive-item" width="400" height="320" alt="XSS y CSRF">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">XSS y CSRF</p>
+                    <a href="imagenes/seg-xss-csrf.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/seg-firewall.svg" class="embed-responsive-item" width="400" height="320" alt="Firewall, WAF y límites">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Firewall, WAF y límites</p>
+                    <a href="imagenes/seg-firewall.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/seg-privilegio.svg" class="embed-responsive-item" width="400" height="320" alt="Mínimo privilegio y parches">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Mínimo privilegio y parches</p>
+                    <a href="imagenes/seg-privilegio.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-defensa-profundidad.svg" class="embed-responsive-item" width="800" height="400" alt="Defensa en profundidad">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Defensa en profundidad</p>
+                    <a href="imagenes/diagrama-defensa-profundidad.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-flujo-autenticacion.svg" class="embed-responsive-item" width="800" height="400" alt="Flujo de autenticación con token">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Flujo de autenticación con token</p>
+                    <a href="imagenes/diagrama-flujo-autenticacion.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-inyeccion-sql.svg" class="embed-responsive-item" width="800" height="400" alt="Inyección SQL vs consulta preparada">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Inyección SQL vs consulta preparada</p>
+                    <a href="imagenes/diagrama-inyeccion-sql.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Pie de pagina -->
+<footer class="page-footer font-small unique-color-dark mt-5 pt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Datos de autoría</h2>
+                <dl class="row mb-0 small">
+                    <dt class="col-5">Estudiante</dt><dd class="col-7">Sanchez Rangel Diego</dd>
+                    <dt class="col-5">Asignatura</dt><dd class="col-7">Programación Web</dd>
+                    <dt class="col-5">Fecha de publicación</dt><dd class="col-7"><time datetime="2026-12-08">8 de diciembre de 2026</time></dd>
+                </dl>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Enlaces rápidos</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li><a class="text-white" href="index.html">Volver al inicio</a></li>
+                    <li><a class="text-white" href="ciclo-http.html">1. Ciclo de Vida HTTP</a></li>
+                    <li><a class="text-white" href="lenguajes.html">2. Lenguajes del Servidor</a></li>
+                    <li><a class="text-white" href="seguridad.html">3. Seguridad en el Servidor</a></li>
+                    <li><a class="text-white" href="caso-estudio.html">4. Caso de Estudio y Referencias</a></li>
+                    <li><a class="text-white" href="galeria.html">Galería de imágenes</a></li>
+                    <li><a class="text-white" href="#arriba">↑ Subir al inicio de esta página</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    <div class="footer-copyright text-center py-3">© 2026 Desarrollo Web del Lado del Servidor - Sanchez Rangel Diego</div>
+</footer>
+
+</body>
+</html>

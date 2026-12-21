@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Desarrollo web del lado del servidor: ciclo de vida HTTP, comparativa de lenguajes y seguridad">
+    <title>Desarrollo Web del Servidor | Seguridad en el Servidor</title>
+
+    <!-- Archivos Bootstrap Locales -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/mdb.min.css">
+
+</head>
+
+<body id="arriba" class="grey lighten-4">
+
+<header>
+    <!-- Banner principal. Computadora (lg y xl): panoramico. Celular y tableta vertical: version mas alta. El titulo va encima en ambos -->
+    <div class="view d-none d-lg-block">
+        <img src="imagenes/Banner-Servidor.svg" class="img-fluid w-100" width="1920" height="360" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask flex-center flex-column text-center pt-4">
+            <h1 class="font-weight-bold white-text d-none d-xl-block">Desarrollo Web del Lado del Servidor</h1>
+            <p class="h3 font-weight-bold white-text d-xl-none mb-0">Desarrollo Web del Lado del Servidor</p>
+        </div>
+    </div>
+    <div class="view d-lg-none">
+        <img src="imagenes/Banner-Movil.svg" class="img-fluid w-100" width="800" height="480" alt="Banner: terminal con una petición HTTP, servidores y escudo de seguridad">
+        <div class="mask rgba-black-light flex-center flex-column text-center px-3">
+            <p class="h3 font-weight-bold white-text mb-1 d-md-none">Desarrollo Web del Lado del Servidor</p>
+            <p class="h1 font-weight-bold white-text mb-2 d-none d-md-block">Desarrollo Web del Lado del Servidor</p>
+            <p class="cyan-text text-lighten-3 mb-0">Ciclo HTTP · Lenguajes · Seguridad</p>
+        </div>
+    </div>
+
+    <!-- Barra de navegacion principal: listas anidadas con el indice (los subtemas se ocultan con la clase d-none de Bootstrap) -->
+    <nav class="navbar navbar-expand navbar-dark teal darken-2 py-2 z-depth-1" aria-label="Navegación principal">
+        <div class="container-fluid px-lg-5">
+            <!-- Computadora (xl): pestañas en una fila -->
+            <a class="navbar-brand font-weight-bold mr-4 d-none d-xl-inline-block" href="index.html"><i class="fas fa-server"></i> Backend Web</a>
+            <ul class="navbar-nav flex-wrap ml-auto d-none d-xl-flex">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="seguridad.html" aria-current="page">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+            </ul>
+            <!-- Celular, tableta y laptop pequeña: boton hamburguesa hecho con details/summary (sin JavaScript) -->
+            <details class="d-xl-none w-100">
+                <summary class="d-flex justify-content-between align-items-center">
+                    <span class="navbar-brand font-weight-bold mb-0"><i class="fas fa-server"></i> Backend Web</span>
+                    <span class="white-text px-2" title="Abrir menú"><i class="fas fa-bars fa-lg"></i></span>
+                </summary>
+                <ul class="navbar-nav flex-column pt-2">
+                <li class="nav-item"><a class="nav-link white-text" href="index.html">Inicio</a>
+                    <ul class="d-none"><li><a href="index.html#resumen">Resumen ejecutivo</a></li><li><a href="index.html#pilares">Pilares del desarrollo backend</a></li><li><a href="index.html#linea-tiempo">Línea de tiempo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="ciclo-http.html">1. Ciclo de Vida HTTP</a>
+                    <ul class="d-none"><li><a href="ciclo-http.html#modelo">1.1 Modelo cliente-servidor y etapas</a></li><li><a href="ciclo-http.html#metodos">1.2 Métodos y códigos de estado</a></li><li><a href="ciclo-http.html#versiones">1.3 Versiones del protocolo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="lenguajes.html">2. Lenguajes del Servidor</a>
+                    <ul class="d-none"><li><a href="lenguajes.html#interpretados">2.1 PHP y Python</a></li><li><a href="lenguajes.html#asincronos">2.2 Node.js y Go</a></li><li><a href="lenguajes.html#empresariales">2.3 Java y C#</a></li><li><a href="lenguajes.html#comparativa">2.4 Cuadro comparativo</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text active font-weight-bold" href="seguridad.html" aria-current="page">3. Seguridad en el Servidor</a>
+                    <ul class="d-none"><li><a href="seguridad.html#transporte">3.1 Seguridad en el transporte</a></li><li><a href="seguridad.html#autenticacion">3.2 Autenticación y contraseñas</a></li><li><a href="seguridad.html#ataques">3.3 Ataques comunes y mitigación</a></li><li><a href="seguridad.html#infraestructura">3.4 Infraestructura y defensa en profundidad</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="caso-estudio.html">4. Caso de Estudio</a>
+                    <ul class="d-none"><li><a href="caso-estudio.html#caso">4.1 Caso: brecha de Equifax 2017</a></li><li><a href="caso-estudio.html#lecciones">4.2 Lecciones aprendidas</a></li><li><a href="caso-estudio.html#referencias">4.3 Referencias</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link white-text" href="galeria.html">Galería</a>
+                    <ul class="d-none"><li><a href="galeria-pilares.html">Pilares y portada</a></li><li><a href="galeria-http.html">Ciclo de vida HTTP</a></li><li><a href="galeria-lenguajes.html">Lenguajes del servidor</a></li><li><a href="galeria-seguridad.html">Seguridad en el servidor</a></li></ul>
+                </li>
+                </ul>
+            </details>
+        </div>
+    </nav>
+</header>
+
+<!-- Migas de pan -->
+<nav aria-label="breadcrumb" class="container mt-3">
+    <ol class="breadcrumb bg-white border rounded px-3 py-2 mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">3. Seguridad en el Servidor</li>
+    </ol>
+</nav>
+
+<main>
+<section class="container mt-5">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Mecanismos de seguridad en el servidor</h2>
+    
+
+    <article class="row align-items-center mb-5">
+        <div class="col-lg-5">
+            <img src="imagenes/diagrama-defensa-profundidad.svg" class="img-fluid rounded z-depth-1 border" width="450" height="320" alt="Capas de defensa en profundidad">
+        </div>
+        <div class="col-lg-7">
+            <h3 class="h4 font-weight-bold text-primary">- PRINCIPIO: NUNCA CONFIAR EN EL CLIENTE</h3>
+            <p>El servidor es la última línea de defensa: guarda los datos, ejecuta la lógica y decide quién puede hacer qué. Todo lo que llega en una petición HTTP (URL, cabeceras, cookies, cuerpo) puede ser manipulado, por lo que debe validarse, autenticarse y autorizarse en el servidor, aplicando varias capas de protección.</p>
+        </div>
+    </article>
+</section>
+
+<section class="container my-5" id="transporte">
+    <h2 class="border-bottom pb-2 mb-3 font-weight-bold">3.1 Seguridad en el transporte</h2>
+    <div class="alert alert-light border mb-4"><p>Garantiza que los datos viajen cifrados y que el navegador aplique políticas estrictas.</p></div>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/seg-https.svg" class="card-img-top" width="400" height="320" alt="HTTPS / TLS">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">HTTPS / TLS</h3>
+                    <p class="card-text flex-grow-1">Cifra la comunicación entre cliente y servidor e impide que terceros lean o alteren los datos en tránsito.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-https"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/seg-cabeceras.svg" class="card-img-top" width="400" height="320" alt="Cabeceras de seguridad">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Cabeceras de seguridad</h3>
+                    <p class="card-text flex-grow-1">Instrucciones que el servidor envía al navegador para limitar qué puede cargar o ejecutar la página.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-cabeceras"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+<section class="container my-5" id="autenticacion">
+    <h2 class="border-bottom pb-2 mb-3 font-weight-bold">3.2 Autenticación y gestión de contraseñas</h2>
+    <div class="alert alert-light border mb-4"><p>Comprueba la identidad de cada usuario y protege sus credenciales aunque la base de datos sea robada.</p></div>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/seg-autenticacion.svg" class="card-img-top" width="400" height="320" alt="Autenticación y sesiones">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Autenticación y sesiones</h3>
+                    <p class="card-text flex-grow-1">Verifica la identidad del usuario y mantiene su sesión de forma segura entre peticiones.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-autenticacion"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/seg-contrasenas.svg" class="card-img-top" width="400" height="320" alt="Hash de contraseñas">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Hash de contraseñas</h3>
+                    <p class="card-text flex-grow-1">Las contraseñas nunca se guardan en texto plano: se almacena un hash lento y con sal.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-contrasenas"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+<section class="container my-5" id="ataques">
+    <h2 class="border-bottom pb-2 mb-3 font-weight-bold">3.3 Ataques comunes y mitigación</h2>
+    <div class="alert alert-light border mb-4"><p>Los ataques de inyección y de scripts entre sitios siguen entre los más frecuentes según OWASP.</p></div>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/seg-validacion.svg" class="card-img-top" width="400" height="320" alt="Validación y consultas preparadas">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Validación y consultas preparadas</h3>
+                    <p class="card-text flex-grow-1">Todo dato que llega del cliente se valida en el servidor; las consultas SQL usan parámetros.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-validacion"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/seg-xss-csrf.svg" class="card-img-top" width="400" height="320" alt="Prevención de XSS y CSRF">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Prevención de XSS y CSRF</h3>
+                    <p class="card-text flex-grow-1">Escapar la salida HTML y usar tokens anti-CSRF evita que se ejecute código o acciones ajenas.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-xss"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover bg-white mb-0">
+        <caption class="font-weight-bold">Tabla 4. Ataques frecuentes, causa y mecanismo de defensa</caption>
+        <thead class="table-primary"><tr><th scope="col">Ataque</th><th scope="col">Causa típica</th><th scope="col">Impacto</th><th scope="col">Mitigación en el servidor</th></tr></thead>
+        <tbody><tr><th scope='row'>Inyección SQL</th><td>Concatenar datos del usuario en una consulta SQL</td><td>Robo o borrado de la base de datos</td><td>Consultas preparadas, ORM, permisos mínimos</td></tr><tr><th scope='row'>XSS</th><td>Imprimir datos del usuario sin escapar</td><td>Robo de sesión, páginas alteradas</td><td>Escapar la salida, CSP, cookies HttpOnly</td></tr><tr><th scope='row'>CSRF</th><td>Formularios sin token de verificación</td><td>Acciones no autorizadas en nombre de la víctima</td><td>Token anti-CSRF, SameSite</td></tr><tr><th scope='row'>Fuerza bruta</th><td>Login sin límite de intentos</td><td>Cuentas comprometidas</td><td>Rate limiting, bloqueo temporal, MFA</td></tr><tr><th scope='row'>Robo de sesión</th><td>Cookies sin Secure/HttpOnly o tráfico sin cifrar</td><td>Suplantación del usuario</td><td>HTTPS, HSTS, regenerar el ID de sesión</td></tr><tr><th scope='row'>Exposición de datos</th><td>Contraseñas en texto plano, errores detallados en producción</td><td>Filtración de información</td><td>Hash con Argon2/bcrypt, mensajes de error genéricos</td></tr><tr><th scope='row'>Componentes vulnerables</th><td>Dependencias o servidor sin actualizar</td><td>Ejecución remota de código</td><td>Gestión de parches, auditoría de dependencias</td></tr><tr><th scope='row'>Denegación de servicio (DoS)</th><td>Sin límites de tamaño ni de peticiones</td><td>Servicio no disponible</td><td>WAF, CDN, límites de peticiones y de tamaño</td></tr></tbody>
+    </table>
+    </div>
+</section>
+
+<section class="container my-5" id="infraestructura">
+    <h2 class="border-bottom pb-2 mb-3 font-weight-bold">3.4 Infraestructura y defensa en profundidad</h2>
+    <div class="alert alert-light border mb-4"><p>Además del código, la configuración del servidor y de la red determina qué tan expuesta está la aplicación.</p></div>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/seg-firewall.svg" class="card-img-top" width="400" height="320" alt="Firewall, WAF y límite de peticiones">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Firewall, WAF y límite de peticiones</h3>
+                    <p class="card-text flex-grow-1">Filtra el tráfico antes de que llegue a la aplicación y frena ataques de fuerza bruta y denegación de servicio.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-firewall"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <article class="card h-100 hoverable">
+                <img src="imagenes/seg-privilegio.svg" class="card-img-top" width="400" height="320" alt="Mínimo privilegio y actualizaciones">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5 font-weight-bold">Mínimo privilegio y actualizaciones</h3>
+                    <p class="card-text flex-grow-1">Cada proceso tiene solo los permisos que necesita y el software se mantiene actualizado.</p>
+                    <button type="button" class="btn btn-primary btn-block mx-0" popovertarget="m-privilegio"><i class="fas fa-info-circle"></i> Ver ficha técnica</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover bg-white mb-0">
+        <caption class="font-weight-bold">Tabla 5. Matriz de responsabilidad compartida en la seguridad del servidor</caption>
+        <thead class="table-primary"><tr><th scope="col">Elemento a proteger</th><th scope="col">Servidor propio / IaaS</th><th scope="col">PaaS (p. ej. Heroku, App Service)</th><th scope="col">SaaS</th></tr></thead>
+        <tbody><tr><th scope='row'>Seguridad física y red del centro de datos</th><td>Proveedor</td><td>Proveedor</td><td>Proveedor</td></tr><tr><th scope='row'>Sistema operativo y parches del servidor</th><td>Cliente</td><td>Proveedor</td><td>Proveedor</td></tr><tr><th scope='row'>Servidor web y entorno del lenguaje</th><td>Cliente</td><td>Proveedor</td><td>Proveedor</td></tr><tr><th scope='row'>Código de la aplicación (validación, XSS, SQL)</th><td>Cliente</td><td>Cliente</td><td>Proveedor</td></tr><tr><th scope='row'>Gestión de usuarios y contraseñas</th><td>Cliente</td><td>Cliente</td><td>Compartida</td></tr><tr><th scope='row'>Datos y su clasificación</th><td>Cliente</td><td>Cliente</td><td>Cliente</td></tr></tbody>
+        <tfoot><tr><td colspan="4">«Cliente» = la organización que desarrolla o contrata el servicio; «Proveedor» = la empresa de hosting o nube. Los datos siempre son responsabilidad del cliente.</td></tr></tfoot>
+    </table>
+    </div>
+</section>
+
+<section class="container my-5" id="faq-seguridad">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold">Preguntas frecuentes de seguridad</h2>
+    <div>
+        <details class="card mb-2 z-depth-1" open>
+            <summary class="card-header font-weight-bold">¿HTTPS hace que mi sitio sea completamente seguro?</summary>
+            <div class="card-body"><p>No. HTTPS protege los datos mientras viajan por la red, pero no evita inyecciones SQL, XSS ni contraseñas débiles. Es una capa necesaria, no suficiente.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿Cuál es la diferencia entre autenticación y autorización?</summary>
+            <div class="card-body"><p>La <strong>autenticación</strong> responde «¿quién eres?» (usuario y contraseña, MFA). La <strong>autorización</strong> responde «¿qué puedes hacer?» (roles y permisos). Un servidor debe verificar ambas en cada petición.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿Por qué validar en el servidor si ya valido en el formulario?</summary>
+            <div class="card-body"><p>Porque el atacante puede saltarse el navegador y enviar peticiones directamente con herramientas como <code>curl</code> o Postman. La validación del cliente mejora la experiencia; la del servidor es la que protege.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿Qué es el OWASP Top 10?</summary>
+            <div class="card-body"><p>Es una lista publicada por la fundación OWASP con los riesgos de seguridad más críticos en aplicaciones web (control de acceso roto, fallas criptográficas, inyección, entre otros). Se usa como guía de referencia en la industria y en auditorías.</p></div>
+        </details>
+        <details class="card mb-2 z-depth-1">
+            <summary class="card-header font-weight-bold">¿Qué es la defensa en profundidad?</summary>
+            <div class="card-body"><p>Aplicar varias capas de protección independientes (red, transporte, aplicación y datos) para que, si una falla, las demás sigan conteniendo el ataque.</p></div>
+        </details>
+    </div>
+</section>
+<!-- Galeria de imagenes -->
+<section class="container my-5" id="galeria">
+    <h2 class="border-bottom pb-2 mb-4 font-weight-bold"><i class="fas fa-images text-success"></i> Galería de diagramas de seguridad</h2>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-defensa-profundidad.svg" class="embed-responsive-item" width="800" height="400" alt="Defensa en profundidad">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Defensa en profundidad</p>
+                    <a href="imagenes/diagrama-defensa-profundidad.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-flujo-autenticacion.svg" class="embed-responsive-item" width="800" height="400" alt="Flujo de autenticación con token">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Flujo de autenticación con token</p>
+                    <a href="imagenes/diagrama-flujo-autenticacion.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <figure class="card h-100 hoverable mb-0">
+                <div class="view zoom embed-responsive embed-responsive-4by3 grey lighten-4">
+                    <img src="imagenes/diagrama-inyeccion-sql.svg" class="embed-responsive-item" width="800" height="400" alt="Inyección SQL vs consulta preparada">
+                </div>
+                <figcaption class="card-body">
+                    <p class="card-title text-muted mb-3">Inyección SQL vs consulta preparada</p>
+                    <a href="imagenes/diagrama-inyeccion-sql.svg" target="_blank" class="btn btn-success btn-sm ml-0">Ver imagen completa</a>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-https" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-https-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-https-t">Ficha técnica: HTTPS / TLS</h3>
+            <button type="button" class="close white-text" popovertarget="m-https" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Qué protege</dt><dd>Confidencialidad e integridad de los datos en tránsito; autentica al servidor mediante su certificado.</dd><dt>Cómo se aplica</dt><dd>Certificado emitido por una autoridad (CA), TLS 1.2 o 1.3, redirección 301 de HTTP a HTTPS y cabecera HSTS.</dd><dt>Ejemplo Nginx</dt><dd><code>ssl_protocols TLSv1.2 TLSv1.3;</code></dd><dt>Proveedores</dt><dd>Let's Encrypt (gratuito), DigiCert, Sectigo; Cloudflare y AWS Certificate Manager.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-https" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-cabeceras" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-cabeceras-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-cabeceras-t">Ficha técnica: Cabeceras de seguridad</h3>
+            <button type="button" class="close white-text" popovertarget="m-cabeceras" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Content-Security-Policy</dt><dd>Define de qué orígenes se pueden cargar scripts, estilos e imágenes; mitiga XSS.</dd><dt>Strict-Transport-Security</dt><dd>Obliga al navegador a usar siempre HTTPS.</dd><dt>X-Frame-Options / frame-ancestors</dt><dd>Evita que la página se incruste en otro sitio (clickjacking).</dd><dt>X-Content-Type-Options: nosniff</dt><dd>Impide que el navegador adivine el tipo de archivo.</dd><dt>Herramientas</dt><dd>securityheaders.com, Mozilla Observatory, Helmet (Node.js).</dd><dt>Proveedores comerciales</dt><dd>Cloudflare y Fastly (agregan cabeceras desde su red).</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-cabeceras" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-autenticacion" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-autenticacion-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-autenticacion-t">Ficha técnica: Autenticación y sesiones</h3>
+            <button type="button" class="close white-text" popovertarget="m-autenticacion" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Sesiones con cookie</dt><dd>Identificador aleatorio con atributos <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>; se regenera al iniciar sesión.</dd><dt>Tokens (JWT)</dt><dd>Firmados por el servidor, con expiración corta; se envían en la cabecera <code>Authorization: Bearer</code>.</dd><dt>Factor múltiple (MFA)</dt><dd>Código temporal (TOTP) o llave física además de la contraseña.</dd><dt>Proveedores</dt><dd>Auth0, Okta, Firebase Authentication, Keycloak; inicio de sesión con OAuth 2.0 / OpenID Connect.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-autenticacion" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-contrasenas" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-contrasenas-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-contrasenas-t">Ficha técnica: Hash de contraseñas</h3>
+            <button type="button" class="close white-text" popovertarget="m-contrasenas" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Algoritmos recomendados</dt><dd>Argon2id, bcrypt o scrypt (lentos a propósito).</dd><dt>Nunca usar</dt><dd>MD5 o SHA-1 sin sal: se rompen con tablas precalculadas.</dd><dt>Sal (salt)</dt><dd>Valor aleatorio por usuario que hace distinto el hash aunque dos contraseñas sean iguales.</dd><dt>En código</dt><dd>PHP: <code>password_hash()</code>; Python: <code>argon2-cffi</code>; Node.js: <code>bcrypt</code>.</dd><dt>Proveedores comerciales</dt><dd>Auth0, Amazon Cognito y Firebase Authentication (almacenan credenciales de forma segura).</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-contrasenas" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-validacion" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-validacion-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-validacion-t">Ficha técnica: Validación y consultas preparadas</h3>
+            <button type="button" class="close white-text" popovertarget="m-validacion" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Ataque</dt><dd>Inyección SQL: el atacante escribe código SQL en un formulario para leer o borrar la base de datos.</dd><dt>Defensa</dt><dd>Consultas preparadas u ORM, validación por lista blanca (tipo, longitud, formato) y cuentas de base de datos con permisos mínimos.</dd><dt>Ejemplo (PHP PDO)</dt><dd><code>$st = $pdo->prepare('SELECT * FROM users WHERE email = ?');</code></dd><dt>Regla de oro</dt><dd>La validación en el navegador ayuda al usuario, pero solo la del servidor protege.</dd><dt>Proveedores comerciales</dt><dd>Snyk y SonarQube (análisis de código); Cloudflare WAF.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-validacion" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-xss" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-xss-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-xss-t">Ficha técnica: Prevención de XSS y CSRF</h3>
+            <button type="button" class="close white-text" popovertarget="m-xss" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>XSS (Cross-Site Scripting)</dt><dd>Se inyecta JavaScript que se ejecuta en el navegador de otros usuarios. Defensa: escapar la salida (<code>htmlspecialchars</code>, plantillas con autoescape) y CSP.</dd><dt>CSRF (Cross-Site Request Forgery)</dt><dd>Otro sitio fuerza al navegador a enviar una petición con la sesión de la víctima. Defensa: token anti-CSRF por formulario y cookies <code>SameSite</code>.</dd><dt>En frameworks</dt><dd>Laravel <code>@csrf</code>, Django <code>{% csrf_token %}</code>, ASP.NET antiforgery tokens.</dd><dt>Proveedores comerciales</dt><dd>Cloudflare WAF, Akamai y Snyk.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-xss" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-firewall" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-firewall-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-firewall-t">Ficha técnica: Firewall, WAF y límite de peticiones</h3>
+            <button type="button" class="close white-text" popovertarget="m-firewall" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Firewall de red</dt><dd>Solo abre los puertos necesarios (443, 80); el puerto de la base de datos no se expone a Internet.</dd><dt>WAF</dt><dd>Firewall de aplicación que bloquea patrones de inyección y XSS conocidos.</dd><dt>Rate limiting</dt><dd>Limita peticiones por IP o usuario y responde <code>429 Too Many Requests</code>.</dd><dt>Proveedores</dt><dd>Cloudflare WAF, AWS WAF, ModSecurity (libre), fail2ban.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-firewall" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Ventana modal nativa: <dialog popover> (se abre y cierra sin JavaScript) -->
+<dialog id="m-privilegio" popover class="p-0 border-0 bg-transparent" aria-labelledby="m-privilegio-t">
+    <div class="modal-dialog modal-lg m-0">
+    <div class="modal-content">
+        <div class="modal-header primary-color white-text">
+            <h3 class="modal-title h5" id="m-privilegio-t">Ficha técnica: Mínimo privilegio y actualizaciones</h3>
+            <button type="button" class="close white-text" popovertarget="m-privilegio" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <dl><dt>Mínimo privilegio</dt><dd>El servidor web no corre como administrador; la cuenta de la base de datos no puede borrar tablas si no lo necesita.</dd><dt>Parches</dt><dd>Actualizar sistema operativo, servidor web, lenguaje y dependencias; revisar avisos de seguridad (CVE).</dd><dt>Secretos</dt><dd>Contraseñas y llaves en variables de entorno o gestores de secretos, nunca en el repositorio.</dd><dt>Herramientas</dt><dd>Dependabot, <code>npm audit</code>, <code>composer audit</code>, HashiCorp Vault.</dd><dt>Proveedores comerciales</dt><dd>AWS IAM, Azure Key Vault y Google Secret Manager.</dd></dl>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-blue-grey btn-sm" popovertarget="m-privilegio" popovertargetaction="hide"><i class="fas fa-times"></i> Cerrar</button>
+        </div>
+    </div>
+    </div>
+</dialog>
+<!-- Pie de pagina -->
+<footer class="page-footer font-small unique-color-dark mt-5 pt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Datos de autoría</h2>
+                <dl class="row mb-0 small">
+                    <dt class="col-5">Estudiante</dt><dd class="col-7">Sanchez Rangel Diego</dd>
+                    <dt class="col-5">Asignatura</dt><dd class="col-7">Programación Web</dd>
+                    <dt class="col-5">Fecha de publicación</dt><dd class="col-7"><time datetime="2026-12-08">8 de diciembre de 2026</time></dd>
+                </dl>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h2 class="h5 border-bottom border-secondary pb-2">Enlaces rápidos</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li><a class="text-white" href="index.html">Volver al inicio</a></li>
+                    <li><a class="text-white" href="ciclo-http.html">1. Ciclo de Vida HTTP</a></li>
+                    <li><a class="text-white" href="lenguajes.html">2. Lenguajes del Servidor</a></li>
+                    <li><a class="text-white" href="seguridad.html">3. Seguridad en el Servidor</a></li>
+                    <li><a class="text-white" href="caso-estudio.html">4. Caso de Estudio y Referencias</a></li>
+                    <li><a class="text-white" href="galeria.html">Galería de imágenes</a></li>
+                    <li><a class="text-white" href="#arriba">↑ Subir al inicio de esta página</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    <div class="footer-copyright text-center py-3">© 2026 Desarrollo Web del Lado del Servidor - Sanchez Rangel Diego</div>
+</footer>
+
+</body>
+</html>
